@@ -60,6 +60,19 @@ const assignmentHistory = {
     ]
 };
 
+// Penugasan yang dipindahkan dari antrean disimpan khusus untuk Leader.
+const transferredAppsKey = "mandalaLeaderTransferredAppsV1";
+let transferredApps = {};
+
+try {
+    const saved = JSON.parse(localStorage.getItem(transferredAppsKey) || "{}");
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+        transferredApps = saved;
+    }
+} catch (error) {
+    console.warn("Data penugasan Leader tidak dapat dibaca.", error);
+}
+
 let activeApplication = "";
 let currentMainPage = "queue";
 
@@ -729,8 +742,6 @@ function moveAssignedAppToMonitoring(application, queueRow, assignment) {
     let card = [...monitoringList.querySelectorAll(".monitoring-item")]
         .find(item => normalizeName(item.dataset.app) === appKey);
 
-    const isNewCard = !card;
-
     if (!card) {
 
         card = document.createElement("article");
@@ -796,13 +807,34 @@ function moveAssignedAppToMonitoring(application, queueRow, assignment) {
     card.querySelector(".monitoring-project strong")
         .textContent = application;
 
-    card.querySelector(".monitoring-action button")
-        .dataset.app = application;
+    // Kartu yang sebelumnya selesai (misalnya Siakad) belum memiliki tombol Ubah.
+    let action = card.querySelector(".monitoring-action");
+    if (!action) {
+        action = document.createElement("div");
+        action.className = "monitoring-action";
+        card.appendChild(action);
+    }
+
+    let editButton = action.querySelector(".edit-assignment-btn");
+    if (!editButton) {
+        editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "outline-button edit-assignment-btn";
+        editButton.textContent = "Ubah";
+        action.appendChild(editButton);
+    }
+    editButton.dataset.app = application;
 
     if (queueRow) {
 
         const urgency = queueRow.querySelector(".urgency-select").value;
         const deadline = queueRow.cells[3].textContent.trim();
+
+        const status = card.querySelector(".monitoring-status span:first-child");
+        if (status.textContent.trim() === "Selesai") {
+            card.querySelector(".monitoring-project span").textContent = "Progres 0%";
+        }
+        status.textContent = "Sedang Dikerjakan";
 
         card.querySelector(".monitoring-priority span:first-child")
             .textContent = urgency;
@@ -829,6 +861,45 @@ function moveAssignedAppToMonitoring(application, queueRow, assignment) {
 }
 
 
+// Simpan data penugasan yang sudah dipindah agar tidak kembali ke antrean
+// saat halaman Leader dimuat ulang.
+function saveTransferredAssignment(application, card) {
+    transferredApps[normalizeName(application)] = {
+        urgency: card.querySelector(".monitoring-priority span:first-child").textContent,
+        assignment: assignedProgrammers[application],
+        history: assignmentHistory[application]
+    };
+
+    try {
+        localStorage.setItem(transferredAppsKey, JSON.stringify(transferredApps));
+        return true;
+    } catch (error) {
+        console.warn("Data penugasan Leader tidak dapat disimpan.", error);
+        return false;
+    }
+}
+
+function restoreTransferredAssignments() {
+    [...queueBody.querySelectorAll("tr")].forEach(row => {
+        const application = row.querySelector(".app-name").textContent.trim();
+        const saved = transferredApps[normalizeName(application)];
+
+        if (!saved || !saved.assignment ||
+            !Array.isArray(saved.assignment.members) ||
+            !saved.assignment.members.includes(saved.assignment.coordinator)) return;
+
+        row.querySelector(".urgency-select").value = saved.urgency;
+        const card = moveAssignedAppToMonitoring(application, row, saved.assignment);
+
+        if (Array.isArray(saved.history)) {
+            assignmentHistory[application] = saved.history;
+            renderAssignmentHistory(application, card);
+        }
+
+        row.remove();
+    });
+}
+
 // Konfirmasi Assign
 document.getElementById("confirmAssignBtn")
     .addEventListener("click", () => {
@@ -840,6 +911,7 @@ document.getElementById("confirmAssignBtn")
 
         if (!assignment) return;
 
+        const application = activeApplication;
         const queueRow = [...queueBody.querySelectorAll("tr")]
             .find(row => {
 
@@ -847,7 +919,7 @@ document.getElementById("confirmAssignBtn")
                     .textContent.trim();
 
                 return normalizeName(appName) ===
-                    normalizeName(activeApplication);
+                    normalizeName(application);
 
             });
 
@@ -857,14 +929,18 @@ document.getElementById("confirmAssignBtn")
         }
 
         showConfirmToast(
-            `Anda yakin ingin assign programmer untuk ${activeApplication}?`,
+            `Anda yakin ingin assign programmer untuk ${application}?`,
             () => {
 
-                moveAssignedAppToMonitoring(
-                    activeApplication,
+                // Cegah konfirmasi ganda memindahkan aplikasi yang sudah ditugaskan.
+                if (!queueBody.contains(queueRow)) return;
+
+                const card = moveAssignedAppToMonitoring(
+                    application,
                     queueRow,
                     assignment
                 );
+                const saved = saveTransferredAssignment(application, card);
 
                 // Hapus dari antrean setelah berhasil Assign
                 queueRow.remove();
@@ -873,10 +949,19 @@ document.getElementById("confirmAssignBtn")
 
                 closeModal("assignModal");
 
+                // Pastikan aplikasi baru terlihat, meskipun sebelumnya ada pencarian.
+                const monitoringSearch = document.getElementById("monitoringSearch");
+                monitoringSearch.value = "";
+                monitoringSearch.dispatchEvent(new Event("input"));
+                showPage("monitoring");
+
                 showToast(
                     "success",
-                    `Leader berhasil assign programmer. ${activeApplication} dipindahkan ke Monitoring.`
+                    `Leader berhasil assign programmer. ${application} dipindahkan ke Monitoring.`
                 );
+                if (!saved) {
+                    showToast("error", "Penugasan tidak dapat disimpan di browser. Data dapat kembali setelah refresh.");
+                }
 
             }
         );
@@ -1076,11 +1161,16 @@ document.getElementById("confirmEditAssignmentBtn")
             `Anda yakin ingin mengubah programmer ${activeApplication}?`,
             () => {
 
-                moveAssignedAppToMonitoring(
+                const updatedCard = moveAssignedAppToMonitoring(
                     activeApplication,
                     null,
                     assignment
                 );
+
+                if (transferredApps[normalizeName(activeApplication)] &&
+                    !saveTransferredAssignment(activeApplication, updatedCard)) {
+                    showToast("error", "Perubahan penugasan tidak dapat disimpan di browser.");
+                }
 
                 closeModal("editAssignmentModal");
 
@@ -1376,9 +1466,11 @@ document.getElementById("logoutBtn")
 
 function initializeDashboard() {
 
-    refreshQueueOrder();
-
     initializeMonitoringAssignments();
+
+    restoreTransferredAssignments();
+
+    refreshQueueOrder();
 
     updateUnreadCount();
 
