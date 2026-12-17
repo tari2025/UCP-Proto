@@ -864,16 +864,40 @@ function moveAssignedAppToMonitoring(application, queueRow, assignment) {
 // Simpan data penugasan yang sudah dipindah agar tidak kembali ke antrean
 // saat halaman Leader dimuat ulang.
 function saveTransferredAssignment(application, card) {
-    transferredApps[normalizeName(application)] = {
-        urgency: card.querySelector(".monitoring-priority span:first-child").textContent,
-        assignment: assignedProgrammers[application],
-        history: assignmentHistory[application]
+    const key = normalizeName(application);
+    const previousValue = transferredApps[key];
+
+    const record = {
+        urgency: card.querySelector(".monitoring-priority span:first-child").textContent.trim(),
+        assignment: {
+            members: [...assignedProgrammers[application].members],
+            coordinator: assignedProgrammers[application].coordinator
+        },
+        history: (assignmentHistory[application] || []).map(item => ({ ...item }))
     };
+
+    transferredApps[key] = record;
 
     try {
         localStorage.setItem(transferredAppsKey, JSON.stringify(transferredApps));
+
+        // Verifikasi bahwa data benar-benar dapat dibaca kembali.
+        const verification = JSON.parse(localStorage.getItem(transferredAppsKey) || "{}");
+        if (!verification[key] ||
+            !verification[key].assignment ||
+            !Array.isArray(verification[key].assignment.members)) {
+            throw new Error("Verifikasi penyimpanan penugasan gagal.");
+        }
+
         return true;
     } catch (error) {
+        // Kembalikan data memori sebelumnya agar tidak dianggap tersimpan.
+        if (previousValue) {
+            transferredApps[key] = previousValue;
+        } else {
+            delete transferredApps[key];
+        }
+
         console.warn("Data penugasan Leader tidak dapat disimpan.", error);
         return false;
     }
@@ -935,21 +959,41 @@ document.getElementById("confirmAssignBtn")
                 // Cegah konfirmasi ganda memindahkan aplikasi yang sudah ditugaskan.
                 if (!queueBody.contains(queueRow)) return;
 
+                // Buat kartu Monitoring terlebih dahulu, lalu pastikan penugasan
+                // benar-benar tersimpan sebelum antrean dihapus.
+                const existingCard = [...document.querySelectorAll(
+                    "#monitoringList .monitoring-item"
+                )].find(item =>
+                    normalizeName(item.dataset.app || "") ===
+                    normalizeName(application)
+                );
+
                 const card = moveAssignedAppToMonitoring(
                     application,
                     queueRow,
                     assignment
                 );
+
                 const saved = saveTransferredAssignment(application, card);
 
-                // Hapus dari antrean setelah berhasil Assign
-                queueRow.remove();
+                // Jika penyimpanan gagal, jangan hilangkan aplikasi dari antrean.
+                if (!saved) {
+                    if (!existingCard) card.remove();
 
+                    showToast(
+                        "error",
+                        "Penugasan gagal disimpan. Aplikasi tetap berada di Antrean Aplikasi. Periksa penyimpanan browser lalu coba lagi."
+                    );
+                    return;
+                }
+
+                // Hanya setelah penyimpanan berhasil, pindahkan aplikasi dari antrean.
+                queueRow.remove();
                 refreshQueueOrder();
 
                 closeModal("assignModal");
 
-                // Pastikan aplikasi baru terlihat, meskipun sebelumnya ada pencarian.
+                // Kosongkan pencarian agar aplikasi baru langsung terlihat.
                 const monitoringSearch = document.getElementById("monitoringSearch");
                 monitoringSearch.value = "";
                 monitoringSearch.dispatchEvent(new Event("input"));
@@ -957,11 +1001,8 @@ document.getElementById("confirmAssignBtn")
 
                 showToast(
                     "success",
-                    `Leader berhasil assign programmer. ${application} dipindahkan ke Monitoring.`
+                    `Assign berhasil. ${application} dihapus dari Antrean Aplikasi dan dipindahkan ke Monitoring & Penugasan.`
                 );
-                if (!saved) {
-                    showToast("error", "Penugasan tidak dapat disimpan di browser. Data dapat kembali setelah refresh.");
-                }
 
             }
         );
