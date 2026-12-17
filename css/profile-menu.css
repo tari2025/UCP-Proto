@@ -1,0 +1,65 @@
+/* Menu akun ringkas, tanpa backdrop atau modal layar penuh. */
+.profile-menu-anchor {
+    position: relative;
+    flex: 0 0 auto;
+}
+.mandala-profile-menu {
+    position: absolute;
+    z-index: 1100;
+    right: 0;
+    top: calc(100% + 8px);
+    width: 224px;
+    max-width: calc(100vw - 32px);
+    padding: 10px 11px;
+    background: #fff;
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    box-shadow: 0 5px 16px rgba(20, 35, 50, .16);
+    font-size: 13px;
+    text-align: left;
+}
+.mandala-profile-menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.mandala-profile-menu-heading strong {
+    font-weight: 700;
+}
+#profileMenuClose {
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    border: 0;
+    border-radius: 4px;
+    color: var(--ocean);
+    background: var(--ice-blue);
+    font-size: 18px;
+    line-height: 1;
+}
+.mandala-profile-menu p {
+    color: #526A80;
+    font-size: 12px;
+    margin: 3px 0 9px;
+}
+.mandala-profile-menu-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+    padding: 10px 8px;
+    border: 0;
+    border-top: 1px solid var(--border);
+    background: #fff;
+    color: var(--ocean);
+}
+.mandala-profile-menu-option:hover, .mandala-profile-menu-option:focus-visible {
+    background: var(--blue-subtle);
+}
+.mandala-profile-menu-logout {
+    color: #a43b3b;
+}

@@ -1,0 +1,83 @@
+/* Halaman notifikasi penuh dengan tata letak dari Leader asli. */
+.full-notification-page {
+    background: var(--white, #fff);
+    min-height: calc(100vh - 170px);
+    padding: 10px 28px 30px;
+    width: 100%;
+}
+.full-notification-header {
+    min-height: 78px;
+    border-bottom: 3px solid var(--ocean);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 5px 12px;
+}
+.full-notification-title {
+    display: flex; align-items: center; gap: 22px; color: var(--ocean);
+}
+.full-notification-title h2 { font-size: 28px; font-weight: 700; margin: 0; }
+.full-notification-back {
+    width: 38px; height: 42px; display: flex; align-items: center;
+    justify-content: center; color: var(--ocean); background: transparent;
+    border: 0; cursor: pointer;
+}
+.full-notification-back svg { width: 30px; height: 30px; }
+.full-notification-summary {
+    display: flex; flex-direction: column; align-items: flex-end;
+    gap: 7px; color: var(--text-dark); font-size: 16px;
+}
+.full-notification-text-action {
+    border: 0; background: transparent; color: var(--ocean);
+    font: inherit; padding: 0; cursor: pointer;
+    text-align: left;
+}
+.full-notification-text-action:hover { text-decoration: underline; }
+.full-notification-list { padding: 18px 28px; }
+.full-notification-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 30px; padding: 20px 5px; font-size: 18px;
+}
+.full-notification-message { flex: 1; min-width: 0; max-width: 1050px; }
+.full-notification-message p {
+    margin: 0 0 4px; font-size: inherit; line-height: 1.5;
+    overflow-wrap: anywhere; white-space: pre-line;
+}
+.full-notification-item.unread .full-notification-message p { font-weight: 700; }
+.full-notification-item.read .full-notification-message p { font-weight: 400; }
+.full-notification-message .full-notification-description {
+    font-size: 16px; font-weight: 400; color: var(--text-dark);
+}
+.full-notification-actions { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 8px; }
+.full-notification-actions .full-notification-text-action { font-size: 16px; font-weight: 600; }
+.full-notification-actions .full-notification-mark { font-weight: 400; font-size: 14px; }
+.full-notification-time { white-space: nowrap; color: #526A80; font-size: 16px; }
+.full-notification-empty { margin: 22px 5px; color: #526A80; }
+body:has(.full-notification-page:not(.hidden)) .client-main,
+body:has(.full-notification-page:not(.hidden)) .analyst-main {
+    background: var(--white, #fff);
+    padding: 10px 28px 30px;
+    min-height: calc(100vh - 100px);
+}
+body:has(.full-notification-page:not(.hidden)) .full-notification-page {
+    max-width: none;
+    padding: 0;
+}
+@media(max-width: 700px) {
+    body:has(.full-notification-page:not(.hidden)) .client-main,
+    body:has(.full-notification-page:not(.hidden)) .analyst-main { padding: 10px 15px 22px; }
+    .full-notification-header { align-items: center; gap: 12px; padding: 8px 0; }
+    .full-notification-title { gap: 5px; }
+    .full-notification-title h2 { font-size: 22px; }
+    .full-notification-back { width: 32px; }
+    .full-notification-summary, .full-notification-summary .full-notification-text-action { font-size: 13px; }
+    .full-notification-list { padding: 10px 4px; }
+    .full-notification-item { flex-direction: column; gap: 8px; font-size: 16px; padding: 18px 5px; }
+    .full-notification-time { align-self: flex-end; font-size: 13px; }
+    .full-notification-message .full-notification-description { font-size: 14px; }
+}
+
+.full-notification-item.unread {
+    background-color: var(--blue-subtle);
+}

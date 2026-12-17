@@ -1,0 +1,37 @@
+
+:root {
+    /* 60% neutral surfaces, 30% supporting blue, 10% action blue */
+    --canvas: #F5F8FC;
+    --secondary-blue: #DCEBFA;
+    --ice-blue: var(--secondary-blue);
+    --blue-subtle: #EDF5FD;
+    --blue-strong: #C6DFF7;
+    --ocean: #194F7A;
+    --accent-blue: #2685E8;
+    --aqua-green: var(--accent-blue);
+    --accent-ink: #08192C;
+
+    /* Supporting Colors */
+    --text-dark: #142B40;
+    --white: #FFFFFF;
+    --danger: #DC3545;
+    --border: #C6D8EA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--canvas);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}

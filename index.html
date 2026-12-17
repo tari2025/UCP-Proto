@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Universitas Mandala</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <header class="header">
+            <div class="header-brand">
+                <svg class="university-icon" viewBox="0 0 64 64"
+                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 23L32 7L59 23H5Z"
+                        stroke="currentColor" stroke-width="4"
+                        stroke-linejoin="round"/>
+                    <path d="M11 29H53M11 51H53M7 57H57"
+                        stroke="currentColor" stroke-width="4"
+                        stroke-linecap="round"/>
+                    <path d="M17 29V49M27 29V49M37 29V49M47 29V49"
+                        stroke="currentColor" stroke-width="4"
+                        stroke-linecap="round"/>
+                </svg>
+
+                <h1>Manajemen Antrian Aplikasi</h1>
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <section class="login-container">
+
+                <h2>LOGIN</h2>
+
+                <form id="loginForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Masukkan email"
+                            autocomplete="username">
+                        <small class="error-message" id="emailError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Masukkan password"
+                                autocomplete="current-password">
+                            <button type="button" class="show-password" id="togglePassword"
+                                    aria-label="Tampilkan password">Lihat</button>
+                        </div>
+                        <small class="error-message" id="passwordError"></small>
+                    </div>
+
+                    <div class="form-group role-group">
+                        <label for="role">Masuk sebagai</label>
+                        <select id="role">
+                            <option value="client">Client</option>
+                            <option value="analisis">Tim Analisis</option>
+                            <option value="leader">Leader</option>
+                        </select>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="remember-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Ingat saya</span>
+                        </label>
+                    </div>
+
+                    <div class="general-error" id="generalError" role="alert"></div>
+
+                    <button type="submit" id="loginButton">
+                        Masuk
+                    </button>
+
+                    <section class="demo-section" aria-labelledby="demoTitle">
+                        <div class="demo-heading">
+                            <h3 id="demoTitle">Akun Demo</h3>
+                            <p>Pilih akun untuk mengisi email, password, dan peran secara otomatis.</p>
+                        </div>
+                        <div class="demo-account-list">
+                            <button type="button" class="demo-account" data-demo="client">
+                                <strong>Client</strong>
+                                <small>client@mandala.ac.id</small>
+                                <small>Password: client123</small>
+                                <span class="demo-fill">Gunakan akun →</span>
+                            </button>
+                            <button type="button" class="demo-account" data-demo="analisis">
+                                <strong>Tim Analisis</strong>
+                                <small>analisis@mandala.ac.id</small>
+                                <small>Password: analisis123</small>
+                                <span class="demo-fill">Gunakan akun →</span>
+                            </button>
+                            <button type="button" class="demo-account" data-demo="leader">
+                                <strong>Leader</strong>
+                                <small>leader@mandala.ac.id</small>
+                                <small>Password: leader123</small>
+                                <span class="demo-fill">Gunakan akun →</span>
+                            </button>
+                        </div>
+                    </section>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

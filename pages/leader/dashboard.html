@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Leader - Manajemen Antrean Aplikasi</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/leader.css">
+</head>
+<body>
+
+<div class="dashboard-frame">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <div class="header-brand">
+            <svg class="university-icon" viewBox="0 0 64 64"
+                 fill="none" stroke="currentColor"
+                 stroke-width="4" stroke-linejoin="round">
+                <path d="M5 23L32 7L59 23H5Z"/>
+                <path d="M11 29H53M11 51H53M7 57H57"
+                      stroke-linecap="round"/>
+                <path d="M17 29V49M27 29V49M37 29V49M47 29V49"
+                      stroke-linecap="round"/>
+            </svg>
+            <h1>Manajemen Antrian Aplikasi</h1>
+        </div>
+
+        <div class="header-actions">
+
+            <button class="header-icon-btn" id="notificationBtn"
+                    aria-label="Notifikasi" title="Notifikasi">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+                <span class="notification-dot" id="notificationDot"></span>
+            </button>
+
+            <button class="profile-header-btn" id="profileBtn">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                </svg>
+                <span>Leader</span>
+            </button>
+
+        </div>
+    </header>
+
+    <!-- MENU UTAMA -->
+    <nav class="main-navigation" id="mainNavigation">
+        <button class="nav-link active" data-page="queue">
+            Antrean Aplikasi
+        </button>
+
+        <button class="nav-link" data-page="workload">
+            Beban Programmer
+        </button>
+
+        <button class="nav-link" data-page="monitoring">
+            Monitoring &amp; Penugasan
+        </button>
+    </nav>
+
+    <main class="main-content">
+
+        <!-- ================================= -->
+        <!-- 1. ANTREAN APLIKASI -->
+        <!-- ================================= -->
+
+        <section id="queuePage" class="page-section">
+
+            <div class="search-area">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                    <input type="search" id="queueSearch"
+                           placeholder="search">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table queue-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Aplikasi</th>
+                            <th>Unit/Tujuan</th>
+                            <th>Deadline</th>
+                            <th>Masuk</th>
+                            <th>Rek.Analis</th>
+                            <th>Urgensi</th>
+                            <th>Urutan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="queueTableBody">
+
+                        <tr data-app="absen">
+                            <td class="row-number">1</td>
+                            <td class="app-name">absen</td>
+                            <td>FISIPOL/<br>absensi kelas ilmu<br>pemerintahan</td>
+                            <td>2026-11-20</td>
+                            <td>2025-11-20<br>14:00</td>
+                            <td>medium</td>
+                            <td>
+                                <select class="urgency-select"
+                                        aria-label="Urgensi Absen">
+                                    <option value="high" selected>high</option>
+                                    <option value="medium">medium</option>
+                                    <option value="low">low</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select class="order-select"
+                                        aria-label="Urutan Absen">
+                                    <option value="1" selected>1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="outline-button assign-btn"
+                                        data-app="absen">
+                                    Assign
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-app="siakad">
+                            <td class="row-number">2</td>
+                            <td class="app-name">Siakad</td>
+                            <td>sistem<br>informasi<br>akademik</td>
+                            <td>2026-11-20</td>
+                            <td>2025-11-20<br>14:00</td>
+                            <td>medium</td>
+                            <td>
+                                <select class="urgency-select"
+                                        aria-label="Urgensi Siakad">
+                                    <option value="high">high</option>
+                                    <option value="medium" selected>medium</option>
+                                    <option value="low">low</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select class="order-select"
+                                        aria-label="Urutan Siakad">
+                                    <option value="1">1</option>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="outline-button assign-btn"
+                                        data-app="Siakad">
+                                    Assign
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr data-app="e-book">
+                            <td class="row-number">3</td>
+                            <td class="app-name">E-book</td>
+                            <td>perpustakaan/<br>peminjaman<br>buku</td>
+                            <td>2026-11-20</td>
+                            <td>2025-11-20<br>14:00</td>
+                            <td>medium</td>
+                            <td>
+                                <select class="urgency-select"
+                                        aria-label="Urgensi E-book">
+                                    <option value="high">high</option>
+                                    <option value="medium">medium</option>
+                                    <option value="low" selected>low</option>
+                                </select>
+                            </td>
+                            <td>
+                                <select class="order-select"
+                                        aria-label="Urutan E-book">
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="outline-button assign-btn"
+                                        data-app="E-book">
+                                    Assign
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 2. BEBAN PROGRAMMER -->
+        <!-- ================================= -->
+
+        <section id="workloadPage" class="page-section hidden">
+
+            <div class="search-area">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                    <input type="search" id="workloadSearch"
+                           placeholder="search">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table workload-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Programmer</th>
+                            <th>Aplikasi Aktif</th>
+                            <th>Progres</th>
+                            <th>Deadline</th>
+                            <th>Skor</th>
+                            <th>Beban</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="workloadTableBody">
+
+                        <tr>
+                            <td>1</td>
+                            <td>Dita</td>
+                            <td>Inventaris Lab<br>Absen fisipol</td>
+                            <td>40</td>
+                            <td>2026-11-20<br>2026-11-20</td>
+                            <td>50%</td>
+                            <td>Sedang</td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Budi</td>
+                            <td>Inventaris Lab<br>Absen fisipol</td>
+                            <td>30</td>
+                            <td>2026-11-20<br>2026-11-20</td>
+                            <td>40%</td>
+                            <td>Ringan</td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>Amel</td>
+                            <td>Siakad</td>
+                            <td>80</td>
+                            <td>2026-11-20</td>
+                            <td>90%</td>
+                            <td>Berat</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+                
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 3. MONITORING & PENUGASAN -->
+        <!-- ================================= -->
+
+        <section id="monitoringPage" class="page-section hidden">
+
+            <div class="search-area">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                    <input type="search" id="monitoringSearch"
+                           placeholder="search">
+                </div>
+            </div>
+
+            <div id="monitoringList">
+
+                <!-- APLIKASI 1 -->
+                <article class="monitoring-item" data-app="inventaris lab">
+
+                    <div class="monitoring-top">
+
+                        <div class="monitoring-project">
+                            <strong>Inventaris Lab</strong>
+                            <span>Progres 65%</span>
+                        </div>
+
+                        <div class="monitoring-status">
+                            <span>Sedang Dikerjakan</span>
+                            <span>Tim : Budi (coordinator), Sari</span>
+                        </div>
+
+                        <div class="monitoring-priority">
+                            <span>Medium</span>
+                            <span>Deadline 2025-8-8</span>
+                        </div>
+
+                        <div class="monitoring-deadline">
+                            Lewat Deadline
+                        </div>
+
+                    </div>
+
+                    <div class="report-area">
+                        <strong>Laporan Progres</strong>
+
+                        <div class="report-table">
+                            <span>Tanggal</span>
+                            <span>Laporan</span>
+                            <span>Progres</span>
+                            <span>Oleh</span>
+
+                            <span>2026-7-7</span>
+                            <span>Desain Database</span>
+                            <span>30</span>
+                            <span>Budi</span>
+                        </div>
+                    </div>
+
+                    <div class="assignment-history">
+                        <strong>Riwayat Penugasan</strong>
+                        <p>
+                            Budi (coordinator)2025-4-4 - sekarang ,
+                            Sari 2025-4-4 - 2026-1-1
+                        </p>
+                    </div>
+
+                    <div class="monitoring-action">
+                        <button class="outline-button edit-assignment-btn"
+                                data-app="Inventaris Lab">
+                            Ubah
+                        </button>
+                    </div>
+
+                </article>
+
+
+                <!-- APLIKASI 2 -->
+                <article class="monitoring-item" data-app="siakad">
+
+                    <div class="monitoring-top">
+
+                        <div class="monitoring-project">
+                            <strong>Siakad</strong>
+                            <span>Progres 100%</span>
+                        </div>
+
+                        <div class="monitoring-status">
+                            <span>Selesai</span>
+                            <span>Tim : Budi</span>
+                        </div>
+
+                        <div class="monitoring-priority">
+                            <span>High</span>
+                            <span>Deadline 2025-8-8</span>
+                        </div>
+
+                    </div>
+
+                    <div class="report-area">
+                        <strong>Laporan Progres</strong>
+
+                        <div class="report-table">
+                            <span>Tanggal</span>
+                            <span>Laporan</span>
+                            <span>Progres</span>
+                            <span>Oleh</span>
+
+                            <span>2026-7-8</span>
+                            <span>Finishing</span>
+                            <span>70</span>
+                            <span>Budi</span>
+
+                            <span>2026-7-7</span>
+                            <span>Desain Database</span>
+                            <span>30</span>
+                            <span>Budi</span>
+                        </div>
+                    </div>
+
+                    <div class="assignment-history">
+                        <strong>Riwayat Penugasan</strong>
+                        <p>
+                            Budi (coordinator)2025-4-4 - sekarang ,
+                            Sari 2025-4-4 - 2026-1-1
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+            
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 4. NOTIFIKASI -->
+        <!-- ================================= -->
+
+        <section id="notificationPage" class="page-section hidden">
+
+            <div class="subpage-header">
+
+                <div class="subpage-title">
+                    <button class="back-btn" data-back
+                            aria-label="Kembali">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2.5">
+                            <path d="M15 18L9 12L15 6"/>
+                        </svg>
+                    </button>
+                    <h2>Notifikasi</h2>
+                </div>
+
+                <div class="notification-summary">
+                    <button id="markAllReadBtn" class="text-action">
+                        Tandai semua dibaca
+                    </button>
+                    <span id="unreadCount">1 belum dibaca</span>
+                </div>
+
+            </div>
+
+            <div class="notification-list" id="notificationList">
+
+                <article class="notification-item read"
+                         data-notification="1">
+                    <div class="notification-message">
+                        <p>
+                            1. Pengajuan "peminjaman ruang kelas"
+                            diajukan tim analisis
+                        </p>
+                        <button class="review-link" data-review>
+                            Review pengajuan-&gt;
+                        </button>
+                    </div>
+                    <span class="notification-time">Kemarin 12:00</span>
+                </article>
+
+                <article class="notification-item unread"
+                         data-notification="2">
+                    <div class="notification-message">
+                        <p>
+                            2. Pengajuan "Siakad" diajukan tim analisis
+                        </p>
+                        <button class="review-link" data-review>
+                            Review pengajuan-&gt;
+                        </button>
+                    </div>
+                    <span class="notification-time">Hari ini 12:00</span>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- 5. PROFIL -->
+        <!-- ================================= -->
+
+        <section id="profilePage" class="page-section hidden">
+
+            <div class="subpage-title profile-page-title">
+                <button class="back-btn" data-back
+                        aria-label="Kembali">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5">
+                        <path d="M15 18L9 12L15 6"/>
+                    </svg>
+                </button>
+                <h2>Profil</h2>
+            </div>
+
+            <div class="profile-content">
+
+                <div class="profile-photo-area">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <svg viewBox="0 0 120 120" fill="none"
+                             stroke="currentColor" stroke-width="7">
+                            <circle cx="60" cy="60" r="53"/>
+                            <circle cx="60" cy="43" r="18"/>
+                            <path d="M22 103c3-23 17-34 38-34s35 11 38 34"/>
+                        </svg>
+                    </div>
+
+                    <input type="file" id="photoInput"
+                           accept="image/*" hidden>
+
+                    <button class="outline-button photo-button"
+                            id="changePhotoBtn">
+                        Ubah foto
+                    </button>
+
+                </div>
+
+                <div class="account-panel">
+
+                    <div class="account-information">
+                        <strong>Informasi Akun</strong>
+
+                        <p><span>Nama Lengkap</span><b>:</b> Apipiyah</p>
+                        <p><span>Role</span><b>:</b> Leader</p>
+                        <p><span>Username</span><b>:</b> leader01</p>
+                        <p><span>Email</span><b>:</b> leader123@gmail.com</p>
+                    </div>
+
+                    <div class="account-actions">
+                        <button class="outline-button"
+                                id="editProfileBtn">
+                            Ubah profil
+                        </button>
+
+                        <button class="outline-button"
+                                id="changePasswordBtn">
+                            Ubah password
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="logout-area">
+                <button class="outline-button logout-main-btn"
+                        id="logoutBtn">
+                    Logout
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- ================================= -->
+<!-- MODAL ASSIGN PROGRAMMER -->
+<!-- ================================= -->
+
+<div class="modal-overlay hidden" id="assignModal">
+    <div class="modal-box assignment-modal">
+
+        <div class="modal-header">
+            <h2>Assign Programmer</h2>
+            <button class="modal-close" data-close-modal
+                    aria-label="Tutup">&times;</button>
+        </div>
+
+        <div class="modal-search search-box">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m16 16 5 5"/>
+            </svg>
+            <input type="search" id="assignSearch" placeholder="search">
+        </div>
+
+        <div class="programmer-list" id="assignProgrammerList">
+
+            <div class="programmer-row" data-programmer="Budi">
+                <label class="programmer-choice">
+                    <input type="checkbox" value="Budi" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Budi</span>
+                </label>
+                <span class="programmer-load">Berat</span>
+                <label class="coordinator-choice">
+                    <input type="radio" name="assignCoordinator"
+                           value="Budi" checked>
+                    <span class="custom-radio"></span>
+                    <span>coordinator</span>
+                </label>
+            </div>
+
+            <div class="programmer-row" data-programmer="Sari">
+                <label class="programmer-choice">
+                    <input type="checkbox" value="Sari" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Sari</span>
+                </label>
+                <span class="programmer-load">Sedang</span>
+                <label class="coordinator-choice">
+                    <input type="radio" name="assignCoordinator"
+                           value="Sari">
+                    <span class="custom-radio"></span>
+                    <span>coordinator</span>
+                </label>
+            </div>
+
+            <div class="programmer-row" data-programmer="Dita">
+                <label class="programmer-choice">
+                    <input type="checkbox" value="Dita">
+                    <span class="custom-checkbox"></span>
+                    <span>Dita</span>
+                </label>
+                <span class="programmer-load">Ringan</span>
+                <label class="coordinator-choice">
+                    <input type="radio" name="assignCoordinator"
+                           value="Dita">
+                    <span class="custom-radio"></span>
+                    <span>coordinator</span>
+                </label>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="outline-button modal-submit"
+                    id="confirmAssignBtn">
+                Assign
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================================= -->
+<!-- MODAL UBAH PROGRAMMER -->
+<!-- ================================= -->
+
+<div class="modal-overlay hidden" id="editAssignmentModal">
+    <div class="modal-box assignment-modal">
+
+        <div class="modal-header">
+            <h2>Ubah Programmer</h2>
+            <button class="modal-close" data-close-modal
+                    aria-label="Tutup">&times;</button>
+        </div>
+
+        <div class="modal-search search-box">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m16 16 5 5"/>
+            </svg>
+            <input type="search" id="editProgrammerSearch"
+                   placeholder="search">
+        </div>
+
+        <div class="programmer-list" id="editProgrammerList">
+
+            <div class="programmer-row" data-programmer="Budi">
+                <label class="programmer-choice">
+                    <input type="checkbox" value="Budi" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Budi</span>
+                </label>
+                <span class="programmer-load">Berat</span>
+                <label class="coordinator-choice">
+                    <input type="radio" name="editCoordinator"
+                           value="Budi" checked>
+                    <span class="custom-radio"></span>
+                    <span>coordinator</span>
+                </label>
+            </div>
+
+            <div class="programmer-row" data-programmer="Sari">
+                <label class="programmer-choice">
+                    <input type="checkbox" value="Sari" checked>
+                    <span class="custom-checkbox"></span>
+                    <span>Sari</span>
+                </label>
+                <span class="programmer-load">Sedang</span>
+                <label class="coordinator-choice">
+                    <input type="radio" name="editCoordinator"
+                           value="Sari">
+                    <span class="custom-radio"></span>
+                    <span>coordinator</span>
+                </label>
+            </div>
+
+            <div class="programmer-row" data-programmer="Dita">
+                <label class="programmer-choice">
+                    <input type="checkbox" value="Dita">
+                    <span class="custom-checkbox"></span>
+                    <span>Dita</span>
+                </label>
+                <span class="programmer-load">Ringan</span>
+                <label class="coordinator-choice">
+                    <input type="radio" name="editCoordinator"
+                           value="Dita">
+                    <span class="custom-radio"></span>
+                    <span>coordinator</span>
+                </label>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="outline-button modal-submit"
+                    id="confirmEditAssignmentBtn">
+                Ubah
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ================================= -->
+<!-- MODAL UBAH PROFIL -->
+<!-- ================================= -->
+
+<div class="modal-overlay hidden" id="profileModal">
+    <div class="modal-box small-modal">
+
+        <div class="modal-header">
+            <h2>Ubah profil</h2>
+            <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+
+        <form id="profileForm" class="modal-form">
+            <label for="fullNameInput">Nama Lengkap</label>
+            <input id="fullNameInput" type="text"
+                   value="Apipiyah" required>
+
+            <label for="usernameInput">Username</label>
+            <input id="usernameInput" type="text"
+                   value="leader01" required>
+
+            <label for="profileEmailInput">Email</label>
+            <input id="profileEmailInput" type="email"
+                   value="leader123@gmail.com" required>
+
+            <button type="submit" class="outline-button modal-submit">
+                Simpan
+            </button>
+        </form>
+
+    </div>
+</div>
+
+
+<!-- ================================= -->
+<!-- MODAL UBAH PASSWORD -->
+<!-- ================================= -->
+
+<div class="modal-overlay hidden" id="passwordModal">
+    <div class="modal-box small-modal">
+
+        <div class="modal-header">
+            <h2>Ubah password</h2>
+            <button class="modal-close" data-close-modal>&times;</button>
+        </div>
+
+        <form id="passwordForm" class="modal-form">
+            <label for="oldPassword">Password Lama</label>
+            <input id="oldPassword" type="password" required>
+
+            <label for="newPassword">Password Baru</label>
+            <input id="newPassword" type="password" minlength="6" required>
+
+            <label for="confirmPassword">Konfirmasi Password</label>
+            <input id="confirmPassword" type="password" minlength="6" required>
+
+            <button type="submit" class="outline-button modal-submit">
+                Simpan
+            </button>
+        </form>
+
+    </div>
+</div>
+
+
+<!-- POPUP VALIDASI -->
+<div id="toastContainer" class="toast-container"
+     aria-live="polite" aria-atomic="true"></div>
+
+
+<script src="../../js/leader.js"></script>
+
+</body>
+</html>

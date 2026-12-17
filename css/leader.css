@@ -1,0 +1,1246 @@
+
+/* ==================================================
+   SISTEM ANTREAN UNIVERSITAS MANDALA
+   DASHBOARD LEADER
+================================================== */
+
+:root {
+    --ice-blue: var(--secondary-blue);
+    --ocean: #194F7A;
+    --aqua-green: var(--accent-blue);
+
+    --text-dark: #142B40;
+    --white: #FFFFFF;
+    --border: #C6D8EA;
+
+    --danger: #DC3545;
+    --success-bg: var(--blue-subtle);
+    --success-text: #194F7A;
+    --danger-bg: #FCE4E4;
+    --danger-text: #991B1B;
+}
+
+body {
+    background: var(--canvas);
+    color: var(--text-dark);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.dashboard-frame {
+    width: 96%;
+    min-height: calc(100vh - 36px);
+    margin: 18px auto;
+    border: 3px solid var(--ocean);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.top-header {
+    min-height: 124px;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--ice-blue);
+    border-bottom: 3px solid var(--ocean);
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--ocean);
+}
+
+.university-icon {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+}
+
+.header-brand h1 {
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.header-icon-btn {
+    position: relative;
+    border: 0;
+    background: transparent;
+    color: var(--ocean);
+    width: 48px;
+    height: 48px;
+}
+
+.header-icon-btn svg {
+    width: 100%;
+    height: 100%;
+}
+
+.notification-dot {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: 2px;
+    right: 2px;
+    border-radius: 50%;
+    background: var(--aqua-green);
+}
+
+.notification-dot.hidden {
+    display: none;
+}
+
+.profile-header-btn {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 0;
+    background: transparent;
+    color: var(--ocean);
+    font-size: 25px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.profile-header-btn svg {
+    width: 58px;
+    height: 58px;
+}
+
+
+/* ==================================================
+   NAVIGATION
+================================================== */
+
+.main-navigation {
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 0 35px;
+    background: var(--ice-blue);
+    border-bottom: 3px solid var(--ocean);
+}
+
+.nav-link {
+    height: 55px;
+    padding: 0 5px;
+    color: var(--ocean);
+    background: transparent;
+    border: 0;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.nav-link.active {
+    font-weight: 800;
+    background-color: var(--blue-strong);
+}
+
+
+/* ==================================================
+   MAIN CONTENT
+================================================== */
+
+.main-content {
+    flex: 1;
+    padding: 10px 28px 30px;
+    background: var(--canvas);
+}
+
+.page-section {
+    width: 100%;
+}
+
+
+/* ==================================================
+   SEARCH
+================================================== */
+
+.search-area {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 8px;
+}
+
+.search-box {
+    width: 205px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 13px;
+    background: var(--white);
+    border: 2px solid var(--ocean);
+    border-radius: 35px;
+}
+
+.search-box svg {
+    width: 26px;
+    height: 26px;
+    color: var(--ocean);
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-dark);
+    font-size: 16px;
+}
+
+.search-box input::placeholder {
+    color: #8794A3;
+}
+
+
+/* ==================================================
+   TABLE
+================================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th {
+    padding: 13px 10px;
+    color: var(--ocean);
+    font-size: 17px;
+    font-weight: 600;
+    border-bottom: 3px solid var(--ocean);
+    white-space: nowrap;
+    background-color: var(--ice-blue);
+}
+
+.data-table td {
+    padding: 22px 10px;
+    vertical-align: top;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text-dark);
+}
+
+.queue-table {
+    min-width: 1080px;
+}
+
+.queue-table th:first-child,
+.queue-table td:first-child {
+    text-align: center;
+    width: 55px;
+}
+
+.queue-table .app-name {
+    font-weight: 600;
+}
+
+.urgency-select,
+.order-select {
+    height: 47px;
+    background: var(--white);
+    color: var(--text-dark);
+    border: 2px solid var(--ocean);
+    border-radius: 12px;
+    padding: 0 10px;
+    outline: none;
+    box-shadow: 3px 4px 0 rgba(25, 79, 122, 0.16);
+    cursor: pointer;
+}
+
+.urgency-select {
+    width: 125px;
+}
+
+.order-select {
+    width: 78px;
+}
+
+.urgency-select:focus,
+.order-select:focus {
+    border-color: var(--aqua-green);
+}
+
+.empty-message {
+    display: none;
+    color: var(--ocean);
+    text-align: center;
+    padding: 30px;
+}
+
+
+/* ==================================================
+   TOMBOL AKSI - HIJAU AQUA
+================================================== */
+
+.outline-button {
+    background: var(--ice-blue);
+    border: 2px solid var(--ocean);
+    border-radius: 20px;
+    color: var(--ocean);
+    padding: 7px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 3px 4px 0 rgba(25, 79, 122, 0.22);
+    transition: background 0.2s, color 0.2s;
+}
+
+.outline-button:hover {
+    background: var(--blue-strong);
+    color: var(--ocean);
+}
+
+.outline-button:active {
+    transform: translateY(1px);
+    box-shadow: 1px 2px 0 rgba(25, 79, 122, 0.2);
+}
+
+.assign-btn {
+    min-width: 112px;
+    padding: 5px 18px;
+    border-radius: 24px;
+    font-size: 17px;
+}
+
+.modal-submit {
+    background: var(--aqua-green);
+    color: var(--accent-ink);
+}
+
+
+/* ==================================================
+   BEBAN PROGRAMMER
+================================================== */
+
+.workload-table {
+    min-width: 850px;
+}
+
+.workload-table th,
+.workload-table td {
+    padding: 20px 13px;
+}
+
+.workload-table tbody tr {
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* ==================================================
+   MONITORING
+================================================== */
+
+#monitoringPage .search-area {
+    margin-bottom: 15px;
+}
+
+.monitoring-item {
+    padding: 13px 12px 25px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.monitoring-top {
+    display: grid;
+    grid-template-columns: 1.15fr 1.35fr 1fr 0.9fr;
+    align-items: start;
+    gap: 18px;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.monitoring-project,
+.monitoring-status,
+.monitoring-priority {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.monitoring-project strong {
+    font-size: 19px;
+    color: var(--ocean);
+}
+
+.monitoring-project span {
+    font-size: 17px;
+}
+
+.monitoring-status,
+.monitoring-priority,
+.monitoring-deadline {
+    color: var(--text-dark);
+}
+
+.monitoring-deadline {
+    font-size: 16px;
+}
+
+.report-area {
+    margin: 12px 0 6px 55px;
+}
+
+.report-area > strong,
+.assignment-history > strong {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.report-table {
+    display: grid;
+    grid-template-columns: 150px minmax(180px, 1fr) 150px 150px;
+    gap: 6px 20px;
+    max-width: 900px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.report-table span:nth-child(-n+4) {
+    color: #526A80;
+    background-color: var(--ice-blue);
+}
+
+.assignment-history {
+    margin: 10px 0 0 55px;
+}
+
+.assignment-history p {
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.monitoring-action {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -30px;
+    position: relative;
+}
+
+.monitoring-action button {
+    min-width: 120px;
+    font-size: 17px;
+}
+
+
+/* ==================================================
+   SUBPAGE HEADER
+================================================== */
+
+.subpage-header {
+    min-height: 78px;
+    border-bottom: 3px solid var(--ocean);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 5px 12px;
+}
+
+.subpage-title {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: var(--ocean);
+}
+
+.subpage-title h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.back-btn {
+    width: 38px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ocean);
+    background: transparent;
+    border: 0;
+}
+
+.back-btn svg {
+    width: 30px;
+    height: 30px;
+}
+
+.notification-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+    color: var(--text-dark);
+    font-size: 16px;
+}
+
+.text-action {
+    border: 0;
+    background: transparent;
+    color: var(--ocean);
+    font-size: 16px;
+}
+
+.text-action:hover,
+.review-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==================================================
+   NOTIFIKASI
+================================================== */
+
+.notification-list {
+    padding: 18px 28px;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 20px 5px;
+    font-size: 19px;
+}
+
+.notification-message {
+    max-width: 800px;
+}
+
+.notification-message p {
+    line-height: 1.45;
+}
+
+.review-link {
+    border: 0;
+    background: transparent;
+    color: var(--ocean);
+    font-size: 18px;
+    margin-left: 24px;
+    font-weight: 600;
+    padding: 0;
+}
+
+.notification-time {
+    white-space: nowrap;
+    color: #526A80;
+    font-size: 16px;
+}
+
+.notification-item.unread .notification-message p {
+    font-weight: 700;
+}
+
+.notification-item.read .notification-message p {
+    font-weight: 400;
+}
+
+
+/* ==================================================
+   PROFIL
+================================================== */
+
+.profile-page-title {
+    padding: 10px 12px;
+}
+
+.profile-content {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+    margin: 45px 35px 0;
+}
+
+.profile-photo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.profile-avatar {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    color: var(--ocean);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.profile-avatar svg {
+    width: 100%;
+    height: 100%;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-button {
+    font-size: 20px;
+    padding: 9px 16px;
+}
+
+.account-panel {
+    min-height: 460px;
+    border: 2px solid var(--ocean);
+    padding: 28px 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+}
+
+.account-information > strong {
+    display: block;
+    margin-bottom: 25px;
+    font-size: 19px;
+    color: var(--ocean);
+}
+
+.account-information p {
+    display: grid;
+    grid-template-columns: 170px 15px 1fr;
+    gap: 5px;
+    margin-bottom: 23px;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.account-information p b {
+    font-weight: 400;
+}
+
+.account-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 24px;
+    padding: 0 55px 0 10px;
+}
+
+.account-actions button {
+    white-space: nowrap;
+    font-size: 22px;
+    padding: 8px 15px;
+}
+
+.logout-area {
+    display: flex;
+    justify-content: flex-end;
+    padding: 30px 45px 20px;
+}
+
+.logout-main-btn {
+    min-width: 190px;
+    font-size: 22px;
+}
+
+
+/* ==================================================
+   MODAL
+================================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 25px;
+    background: rgba(16, 37, 55, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-box {
+    width: min(900px, 95vw);
+    min-height: 540px;
+    padding: 28px 24px;
+    background: var(--white);
+    border: 2px solid var(--ocean);
+    box-shadow: 5px 6px 0 rgba(25, 79, 122, 0.15);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.assignment-modal {
+    min-height: 560px;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--ocean);
+    font-size: 25px;
+}
+
+.modal-close {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    background: transparent;
+    color: var(--ocean);
+    font-size: 38px;
+    line-height: 1;
+}
+
+.modal-search {
+    width: 350px;
+    margin-bottom: 16px;
+}
+
+.programmer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.programmer-row {
+    display: grid;
+    grid-template-columns: 200px 180px 200px;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
+    min-height: 44px;
+    font-size: 18px;
+}
+
+.programmer-choice,
+.coordinator-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.programmer-choice input,
+.coordinator-choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.custom-checkbox {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border: 2px solid var(--ocean);
+    border-radius: 4px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--ocean);
+}
+
+.programmer-choice input:checked + .custom-checkbox::after {
+    content: "✓";
+    color: var(--ocean);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.custom-radio {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    border: 2px solid var(--ocean);
+    border-radius: 50%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.coordinator-choice input:checked + .custom-radio::after {
+    content: "";
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--ocean);
+}
+
+/* Radio tidak aktif jika checkbox tidak dicentang */
+.coordinator-choice.is-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.coordinator-choice.is-disabled .custom-radio {
+    border-color: #AAB7C4;
+    background: #EDF2F7;
+}
+
+.coordinator-choice.is-disabled input {
+    cursor: not-allowed;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 180px;
+    padding-right: 15px;
+}
+
+.modal-submit {
+    min-width: 180px;
+    min-height: 46px;
+    font-size: 18px;
+}
+
+
+/* ==================================================
+   FORM MODAL
+================================================== */
+
+.small-modal {
+    width: min(520px, 95vw);
+    min-height: auto;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-form label {
+    color: var(--ocean);
+    font-weight: 600;
+}
+
+.modal-form input {
+    width: 100%;
+    height: 43px;
+    padding: 8px 12px;
+    border: 1px solid var(--ocean);
+    border-radius: 6px;
+    outline: none;
+    margin-bottom: 8px;
+}
+
+.modal-form input:focus {
+    border: 2px solid var(--aqua-green);
+}
+
+.modal-form .modal-submit {
+    align-self: flex-end;
+    margin-top: 15px;
+}
+
+
+/* ==================================================
+   POPUP VALIDASI
+================================================== */
+
+.toast-container {
+    position: fixed;
+    z-index: 2000;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(540px, calc(100vw - 30px));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+    font-size: 15px;
+    animation: toastIn 0.25s ease;
+    pointer-events: auto;
+}
+
+.toast.success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid #9AC4ED;
+}
+
+.toast.error,
+.toast.confirm {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid #E5A0A0;
+}
+
+.toast-icon {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.toast-message {
+    flex: 1;
+}
+
+.toast-close {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 22px;
+}
+
+.toast-actions {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.toast-actions button {
+    border: 1px solid currentColor;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: transparent;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.toast-actions button:hover {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media (max-width: 900px) {
+
+    .dashboard-frame {
+        width: 98%;
+        margin: 8px auto;
+    }
+
+    .top-header {
+        min-height: 90px;
+        padding: 12px 16px;
+    }
+
+    .university-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .header-brand h1 {
+        font-size: 18px;
+    }
+
+    .profile-header-btn {
+        font-size: 17px;
+    }
+
+    .profile-header-btn svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .header-icon-btn {
+        width: 35px;
+        height: 35px;
+    }
+
+    .main-navigation {
+        gap: 18px;
+        padding: 0 12px;
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        font-size: 15px;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .monitoring-top {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .profile-content {
+        grid-template-columns: 1fr;
+        margin: 25px 10px 0;
+    }
+
+    .profile-photo-area {
+        gap: 15px;
+    }
+
+    .profile-avatar {
+        width: 135px;
+        height: 135px;
+    }
+
+    .account-panel {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .account-actions {
+        align-items: flex-start;
+        padding: 10px 0;
+    }
+
+    .modal-box {
+        min-height: 450px;
+    }
+
+    .modal-footer {
+        margin-top: 100px;
+    }
+
+    .programmer-row {
+        grid-template-columns: 1fr 100px 130px;
+        font-size: 15px;
+        padding: 0;
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .header-brand {
+        gap: 7px;
+    }
+
+    .header-brand h1 {
+        font-size: 14px;
+    }
+
+    .profile-header-btn {
+        font-size: 14px;
+        gap: 4px;
+    }
+
+    .profile-header-btn svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .notification-list {
+        padding: 10px;
+    }
+
+    .notification-item {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 16px;
+    }
+
+    .notification-time {
+        align-self: flex-end;
+    }
+
+    .subpage-header {
+        align-items: flex-start;
+        padding: 10px 0;
+    }
+
+    .subpage-title h2 {
+        font-size: 22px;
+    }
+
+    .notification-summary {
+        font-size: 12px;
+    }
+
+    .text-action {
+        font-size: 12px;
+    }
+
+    .monitoring-top {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .report-area,
+    .assignment-history {
+        margin-left: 0;
+    }
+
+    .report-table {
+        grid-template-columns: 90px minmax(100px, 1fr) 70px 65px;
+        gap: 5px;
+        font-size: 12px;
+    }
+
+    .monitoring-action {
+        margin-top: 15px;
+    }
+
+    .account-information p {
+        grid-template-columns: 115px 10px 1fr;
+        font-size: 14px;
+    }
+
+    .account-actions button {
+        font-size: 16px;
+    }
+
+    .logout-area {
+        padding: 20px 10px;
+    }
+
+    .programmer-row {
+        grid-template-columns: 1fr 65px 115px;
+        font-size: 12px;
+    }
+
+    .custom-checkbox,
+    .custom-radio {
+        width: 22px;
+        height: 22px;
+    }
+
+    .modal-box {
+        padding: 18px 12px;
+    }
+
+    .modal-search {
+        width: 100%;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+
+    .toast {
+        font-size: 13px;
+        flex-wrap: wrap;
+    }
+
+}
+
+.modal-submit:hover {
+    background-color: var(--ocean);
+    color: var(--white);
+}
+.notification-item.unread {
+    background-color: var(--blue-subtle);
+}
+
+/* Action buttons only: same proportions and shape as the other roles. */
+.outline-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 9px 16px;
+    border-width: 1px;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.3;
+    box-shadow: none;
+}
+
+.assign-btn {
+    min-width: 78px;
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+.monitoring-action button,
+.account-actions button,
+.logout-main-btn,
+.photo-button,
+.modal-submit {
+    width: auto;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 16px;
+    font-size: 14px;
+}
+
+.outline-button:active {
+    box-shadow: none;
+}
+
+.toast-actions button {
+    min-height: 34px;
+    padding: 6px 12px;
+    border-radius: 7px;
+}
+
+.outline-button:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+}

@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Tim Analisis - Universitas Mandala</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/analisis.css">
+    <link rel="stylesheet" href="../../css/notification-page.css">
+    <link rel="stylesheet" href="../../css/profile-menu.css">
+</head>
+<body>
+
+<div class="analyst-app">
+
+    <!-- HEADER -->
+    <header class="analyst-header">
+
+        <div class="brand">
+            <svg class="brand-icon" viewBox="0 0 64 64"
+                 fill="none" stroke="currentColor" stroke-width="4"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 23L32 7L59 23H5Z"/>
+                <path d="M11 29H53M11 51H53M7 57H57"/>
+                <path d="M17 29V49M27 29V49M37 29V49M47 29V49"/>
+            </svg>
+
+            <div class="brand-text">
+                <h1>Manajemen Antrean Aplikasi</h1>
+                <p>Divisi IT Universitas Mandala</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+
+            <button class="header-notification" id="notificationBtn"
+                    aria-label="Notifikasi">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+                <span class="notification-count" id="notificationCount">1</span>
+            </button>
+
+            <div class="profile-menu-anchor">
+            <button type="button" class="analyst-account" id="profileBtn" aria-expanded="false" aria-controls="profileMenu">
+                <span class="avatar" id="headerAvatar">TA</span>
+                <span>Tim Analis</span>
+            </button>
+                <div class="mandala-profile-menu hidden" id="profileMenu">
+                    <div class="mandala-profile-menu-heading">
+                        <strong>Tim Analis</strong>
+                        <button type="button" id="profileMenuClose" aria-label="Tutup menu profil">×</button>
+                    </div>
+                    <p>Universitas Mandala</p>
+                    <button type="button" class="mandala-profile-menu-option" id="profileMenuSettings">Pengaturan</button>
+                    <button type="button" class="mandala-profile-menu-option mandala-profile-menu-logout" id="logoutBtn">Keluar</button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav class="analyst-navigation" id="analystNavigation">
+
+        <button class="analyst-nav-link active" data-tab="all">
+            Semua Pengajuan
+        </button>
+
+    </nav>
+
+
+    <main class="analyst-main">
+
+        <!-- =====================================
+             DASHBOARD TIM ANALISIS
+        ====================================== -->
+
+        <section id="dashboardPage" class="analyst-page">
+
+            <div class="page-intro">
+
+                <h2>Dashboard Tim Analis</h2>
+                <p>Periksa kelengkapan, kebutuhan aplikasi, dan lampiran proses bisnis.</p>
+            </div>
+
+
+            <!-- SUMMARY -->
+            <div class="analyst-summary-grid">
+
+                <button type="button" class="analyst-summary-card" data-summary-filter="all"
+                        aria-pressed="true" aria-controls="applicationTableBody">
+                    <strong>Semua Pengajuan</strong>
+                    <span class="summary-count" id="allCount">0</span>
+                    <span class="summary-description">Total seluruh pengajuan</span>
+                </button>
+
+                <button type="button" class="analyst-summary-card" data-summary-filter="unseen"
+                        aria-pressed="false" aria-controls="applicationTableBody">
+                    <strong>Belum Dilihat</strong>
+                    <span class="summary-count" id="unseenCount">0</span>
+                    <span class="summary-description">Belum dibuka Analis</span>
+                </button>
+
+                <button type="button" class="analyst-summary-card" data-summary-filter="Perlu Revisi"
+                        aria-pressed="false" aria-controls="applicationTableBody">
+                    <strong>Perlu Revisi</strong>
+                    <span class="summary-count" id="revisionCount">0</span>
+                    <span class="summary-description">Menunggu perbaikan Client</span>
+                </button>
+
+                <button type="button" class="analyst-summary-card" data-summary-filter="Siap Dikerjakan"
+                        aria-pressed="false" aria-controls="applicationTableBody">
+                    <strong>Siap Dikerjakan</strong>
+                    <span class="summary-count" id="readyCount">0</span>
+                    <span class="summary-description">Lolos pemeriksaan</span>
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH DAN FILTER -->
+            <div class="analyst-filter-toolbar">
+
+                <div class="analyst-search-field">
+                    <label for="applicationSearch">Cari pengajuan</label>
+
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="m16 16 5 5"/>
+                        </svg>
+
+                        <input type="search" id="applicationSearch"
+                               placeholder="Cari nama aplikasi atau unit...">
+                    </div>
+                </div>
+
+                <div class="analyst-status-field">
+                    <label for="applicationStatusFilter">Status</label>
+
+                    <select id="applicationStatusFilter">
+                        <option value="all">Semua status</option>
+                        <option value="unseen">Belum Dilihat</option>
+                        <option value="Menunggu Review">Menunggu Review</option>
+                        <option value="Perlu Revisi">Perlu Revisi</option>
+                        <option value="Siap Dikerjakan">Siap Dikerjakan</option>
+                        <option value="Selesai">Selesai</option>
+                        <option value="Sudah direview">Sudah direview</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- TABEL PENGAJUAN -->
+            <div class="analyst-table-wrapper">
+
+                <table class="analyst-table">
+
+                    <thead>
+                        <tr>
+                            <th>APLIKASI</th>
+                            <th>UNIT</th>
+                            <th>STATUS PENGAJUAN</th>
+                            <th>STATUS DILIHAT</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationTableBody"></tbody>
+
+                </table>
+
+                <div class="analyst-empty" id="applicationEmpty">
+                    Tidak ada pengajuan yang ditemukan.
+                </div>
+
+            </div>
+
+
+            <p class="history-note">
+                Item “Sudah direview” merupakan riwayat, bukan antrean review aktif.
+            </p>
+
+
+            <!-- ALUR PENILAIAN -->
+            <div class="assessment-flow">
+
+                <strong>Alur penilaian</strong>
+
+                <p class="flow-steps">
+                    Periksa dokumen <span>→</span>
+                    Nilai kesiapan <span>→</span>
+                    Tentukan rekomendasi urgensi <span>→</span>
+                    Kirim keputusan
+                </p>
+
+                <p class="flow-description">
+                    Pengajuan yang siap masuk ke antrean Leader.
+                    Pengajuan yang perlu revisi dikembalikan ke Client.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             REVIEW PENGAJUAN AWAL
+        ====================================== -->
+
+        <section id="reviewPage" class="analyst-page hidden">
+
+            <button class="back-button" data-back-dashboard>
+                ← Kembali
+            </button>
+
+            <div class="page-intro review-intro">
+                <h2 id="reviewApplicationTitle">Portal Alumni</h2>
+                <p id="reviewPageSubtitle">Review pengajuan awal · Tinjau ringkasan dokumen dan tentukan hasil penilaian.</p>
+            </div>
+
+
+            <div class="review-layout">
+
+                <!-- KOLOM KIRI -->
+                <div class="review-left-column">
+
+                    <div class="review-summary-panel">
+
+                        <button class="ai-main-button" id="reviewAiBtn">
+                            ✨ Mandala AI
+                        </button>
+
+                        <h3>Ringkasan Pengajuan Awal</h3>
+
+                        <p class="section-description">
+                            Tinjau informasi dari Client. Data pengajuan hanya dapat diubah oleh Client; isi hasil penilaian di bagian analisis.
+                        </p>
+
+                        <p class="section-description">
+                            Tidak ada perbandingan karena ini merupakan pengajuan pertama.
+                        </p>
+
+                        <div class="information-table-wrapper">
+
+                            <table class="information-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Informasi</th>
+                                        <th>Ringkasan Pengajuan</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="reviewInformationBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- DOKUMEN PENGAJUAN -->
+                    <div class="documents-panel">
+
+                        <div class="panel-heading">
+                            <h3>Dokumen Pengajuan</h3>
+                        </div>
+
+                        <div class="document-list" id="reviewDocumentList"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KOLOM KANAN -->
+                <aside class="review-right-column">
+
+                    <div class="analysis-panel">
+
+                        <div class="panel-heading">
+                            <h3>Hasil Analisis</h3>
+                        </div>
+
+                        <div class="analysis-panel-content">
+
+                            <button class="secondary-button ai-fill-button"
+                                    id="autoAnalysisBtn">
+                                ✨ Auto-Isi Analisis AI
+                            </button>
+
+                            <p class="section-description">
+                                Gunakan ringkasan di kiri untuk mengisi catatan dan rekomendasi.
+                                Tinjau sebelum dikirim.
+                            </p>
+
+                            <div class="form-field">
+                                <label for="reviewNotes">Catatan Perbaikan</label>
+
+                                <textarea id="reviewNotes"
+                                          placeholder="Catatan AI akan tampil di sini setelah Auto-Isi Analisis AI dijalankan.
+
+Tinjau dan edit catatan sebelum mengirim penilaian."></textarea>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="reviewUrgency">Rekomendasi Urgensi</label>
+
+                                <select id="reviewUrgency">
+                                    <option value="">-- Pilih rekomendasi --</option>
+                                    <option value="high">High</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+
+                                <small>Diisi jika siap dikerjakan.</small>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="reviewDecision">Keputusan Analis</label>
+
+                                <select id="reviewDecision">
+                                    <option value="">-- Pilih keputusan --</option>
+                                    <option value="Perlu Revisi">Perlu Revisi</option>
+                                    <option value="Siap Dikerjakan">Siap Dikerjakan</option>
+                                </select>
+                            </div>
+
+                            <p class="analysis-note">
+                                AI memberi saran. Keputusan akhir tetap ditentukan oleh analis.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PENILAIAN KESIAPAN -->
+                    <div class="readiness-panel">
+
+                        <div class="panel-heading">
+                            <h3>Penilaian Kesiapan</h3>
+                        </div>
+
+                        <div class="readiness-content">
+
+                            <p>Centang aspek yang sudah sesuai.</p>
+
+                            <label class="readiness-item">
+                                <input type="checkbox" class="readiness-check"
+                                       value="Kelengkapan">
+                                <span>Aspek Kelengkapan</span>
+                                <small>Belum sesuai</small>
+                            </label>
+
+                            <label class="readiness-item">
+                                <input type="checkbox" class="readiness-check"
+                                       value="Kejelasan Kebutuhan">
+                                <span>Aspek Kejelasan Kebutuhan</span>
+                                <small>Belum sesuai</small>
+                            </label>
+
+                            <label class="readiness-item">
+                                <input type="checkbox" class="readiness-check"
+                                       value="Kejelasan Proses Bisnis">
+                                <span>Aspek Kejelasan Proses Bisnis</span>
+                                <small>Belum sesuai</small>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOMBOL PENILAIAN -->
+                    <div class="assessment-actions">
+
+                        <button class="primary-button"
+                                id="submitReviewBtn">
+                            Kirim Hasil Penilaian
+                        </button>
+
+                        <button class="secondary-button"
+                                id="saveReviewDraftBtn">
+                            Simpan Draf
+                        </button>
+
+                        <button type="button" class="secondary-button cancel-assessment-button"
+                                id="cancelReviewBtn">
+                            Batal
+                        </button>
+
+                    </div>
+
+                    <p class="assessment-help">
+                        Perlu Revisi: catatan wajib. Siap Dikerjakan: semua aspek sesuai dan urgensi terisi.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PERBANDINGAN PENGAJUAN REVISI
+        ====================================== -->
+
+        <section id="comparisonPage" class="analyst-page hidden">
+
+            <button class="back-button" data-back-dashboard>
+                ← Kembali
+            </button>
+
+            <div class="page-intro review-intro">
+                <h2 id="comparisonApplicationTitle">Layanan Magang</h2>
+                <p id="comparisonPageSubtitle">Review revisi pengajuan · Bandingkan perubahan sebelum menentukan hasil penilaian.</p>
+            </div>
+
+
+            <div class="review-layout">
+
+                <!-- KOLOM KIRI -->
+                <div class="review-left-column">
+
+                    <div class="review-summary-panel">
+
+                        <button class="ai-main-button" id="comparisonAiBtn">
+                            ✨ Mandala AI
+                        </button>
+
+                        <div class="comparison-heading">
+                            <h3 id="comparisonVersionTitle">Perbandingan Pengajuan ke-1 vs ke-2</h3>
+                            <span id="changeCount">3 berubah - 7 tetap</span>
+                        </div>
+
+                        <p class="section-description">
+                            Bandingkan data pengajuan dari Client. Kedua versi hanya dapat dilihat, tidak dapat diedit.
+                        </p>
+
+                        <p class="section-description">
+                            Latar abu-abu dan teks tebal menandai perubahan.
+                        </p>
+
+
+                        <div class="version-selectors">
+
+                            <select id="previousVersionSelect">
+                                <option value="1">Sebelumnya: Pengajuan ke-1</option>
+                                <option value="2">Sebelumnya: Pengajuan ke-2</option>
+                            </select>
+
+                            <select id="latestVersionSelect">
+                                <option value="2">Terbaru: Pengajuan ke-2</option>
+                                <option value="1">Terbaru: Pengajuan ke-1</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="comparison-table-wrapper">
+
+                            <table class="comparison-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Field</th>
+                                        <th>Sebelumnya</th>
+                                        <th>Terbaru</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="comparisonTableBody"></tbody>
+
+                            </table>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- DOKUMEN TERBARU -->
+                    <div class="documents-panel">
+
+                        <div class="panel-heading">
+                            <h3 id="comparisonDocumentTitle">Dokumen Terbaru · Pengajuan ke-2</h3>
+                        </div>
+
+                        <div class="document-list" id="comparisonDocumentList"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- KOLOM KANAN -->
+                <aside class="review-right-column">
+
+                    <div class="analysis-panel">
+
+                        <div class="panel-heading">
+                            <h3>Hasil Analisis</h3>
+                        </div>
+
+                        <div class="analysis-panel-content">
+
+                            <button class="secondary-button ai-fill-button"
+                                    id="comparisonAutoAnalysisBtn">
+                                ✨ Auto-Isi Analisis AI
+                            </button>
+
+                            <p class="section-description">
+                                Gunakan hasil perbandingan di kiri untuk mengisi catatan dan rekomendasi.
+                                Tinjau sebelum dikirim.
+                            </p>
+
+                            <div class="form-field">
+                                <label for="comparisonNotes">Catatan Perbaikan</label>
+
+                                <textarea id="comparisonNotes"
+                                          placeholder="Catatan AI akan tampil di sini setelah Auto-Isi Analisis AI dijalankan.
+
+Tinjau dan edit catatan sebelum mengirim penilaian."></textarea>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="comparisonUrgency">Rekomendasi Urgensi</label>
+
+                                <select id="comparisonUrgency">
+                                    <option value="">-- Pilih rekomendasi --</option>
+                                    <option value="high">High</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="low">Low</option>
+                                </select>
+
+                                <small>Diisi jika siap dikerjakan.</small>
+                            </div>
+
+                            <div class="form-field">
+                                <label for="comparisonDecision">Keputusan Analis</label>
+
+                                <select id="comparisonDecision">
+                                    <option value="">-- Pilih keputusan --</option>
+                                    <option value="Perlu Revisi">Perlu Revisi</option>
+                                    <option value="Siap Dikerjakan">Siap Dikerjakan</option>
+                                </select>
+                            </div>
+
+                            <p class="analysis-note">
+                                AI memberi saran. Keputusan akhir tetap ditentukan oleh analis.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PENILAIAN KESIAPAN -->
+                    <div class="readiness-panel">
+
+                        <div class="panel-heading">
+                            <h3>Penilaian Kesiapan</h3>
+                        </div>
+
+                        <div class="readiness-content">
+
+                            <p>Centang aspek yang sudah sesuai.</p>
+
+                            <label class="readiness-item">
+                                <input type="checkbox" class="comparison-readiness-check"
+                                       value="Kelengkapan">
+                                <span>Aspek Kelengkapan</span>
+                                <small>Belum sesuai</small>
+                            </label>
+
+                            <label class="readiness-item">
+                                <input type="checkbox" class="comparison-readiness-check"
+                                       value="Kejelasan Kebutuhan">
+                                <span>Aspek Kejelasan Kebutuhan</span>
+                                <small>Belum sesuai</small>
+                            </label>
+
+                            <label class="readiness-item">
+                                <input type="checkbox" class="comparison-readiness-check"
+                                       value="Kejelasan Proses Bisnis">
+                                <span>Aspek Kejelasan Proses Bisnis</span>
+                                <small>Belum sesuai</small>
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="assessment-actions">
+
+                        <button class="primary-button"
+                                id="submitComparisonBtn">
+                            Kirim Hasil Penilaian
+                        </button>
+
+                        <button class="secondary-button"
+                                id="saveComparisonDraftBtn">
+                            Simpan Draf
+                        </button>
+
+                        <button type="button" class="secondary-button cancel-assessment-button"
+                                id="cancelComparisonBtn">
+                            Batal
+                        </button>
+
+                    </div>
+
+                    <p class="assessment-help">
+                        Perlu Revisi: catatan wajib. Siap Dikerjakan: semua aspek sesuai dan urgensi terisi.
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROFIL TIM ANALISIS
+             DESAIN SAMA DENGAN LEADER
+        ====================================== -->
+
+        <section id="notificationsPage" class="analyst-page full-notification-page hidden">
+            <div class="full-notification-header">
+                <div class="full-notification-title">
+                    <button type="button" class="full-notification-back" id="backFromNotifications" aria-label="Kembali">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M15 18L9 12L15 6"/>
+                        </svg>
+                    </button>
+                    <h2>Notifikasi</h2>
+                </div>
+                <div class="full-notification-summary">
+                    <button type="button" class="full-notification-text-action" id="markAllNotificationsRead">
+                        Tandai semua dibaca
+                    </button>
+                    <span id="notificationUnreadCount" aria-live="polite">0 belum dibaca</span>
+                </div>
+            </div>
+            <div class="full-notification-list" id="fullNotificationList"></div>
+        </section>
+
+        <section id="profilePage" class="analyst-page hidden">
+
+            <div class="profile-title">
+                <button class="back-button" data-back-dashboard>←</button>
+                <h2>Profil</h2>
+            </div>
+
+            <div class="analyst-profile-content">
+
+                <div class="profile-photo-area">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <svg viewBox="0 0 120 120" fill="none"
+                             stroke="currentColor" stroke-width="7">
+                            <circle cx="60" cy="60" r="53"/>
+                            <circle cx="60" cy="43" r="18"/>
+                            <path d="M22 103c3-23 17-34 38-34s35 11 38 34"/>
+                        </svg>
+                    </div>
+
+                    <input type="file" id="profilePhotoInput"
+                           accept="image/*" hidden>
+
+                    <button class="primary-button" id="changePhotoBtn">
+                        Ubah foto
+                    </button>
+
+                </div>
+
+                <div class="profile-information-panel">
+
+                    <div class="profile-information">
+                        <strong>Informasi Akun</strong>
+
+                        <p>
+                            <span>Nama Lengkap</span><b>:</b>
+                            <span id="profileFullName">Tim Analisis Mandala</span>
+                        </p>
+
+                        <p>
+                            <span>Role</span><b>:</b>
+                            <span>Tim Analis</span>
+                        </p>
+
+                        <p>
+                            <span>Username</span><b>:</b>
+                            <span id="profileUsername">analisis01</span>
+                        </p>
+
+                        <p>
+                            <span>Email</span><b>:</b>
+                            <span id="profileEmail">analisis@mandala.ac.id</span>
+                        </p>
+                    </div>
+
+                    <div class="profile-buttons">
+
+                        <button class="primary-button" id="editProfileBtn">
+                            Ubah profil
+                        </button>
+
+                        <button class="primary-button" id="changePasswordBtn">
+                            Ubah password
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     MODAL UBAH PROFIL
+====================================== -->
+
+<div class="modal-overlay hidden" id="profileModal">
+
+    <div class="modal-card small-modal">
+
+        <div class="modal-heading">
+            <h2>Ubah profil</h2>
+            <button class="modal-close" data-close>&times;</button>
+        </div>
+
+        <form id="profileForm" class="modal-form">
+
+            <label for="editFullName">Nama Lengkap</label>
+            <input type="text" id="editFullName" required>
+
+            <label for="editUsername">Username</label>
+            <input type="text" id="editUsername" required>
+
+            <label for="editEmail">Email</label>
+            <input type="email" id="editEmail" required>
+
+            <button type="submit" class="primary-button">
+                Simpan
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     MODAL UBAH PASSWORD
+====================================== -->
+
+<div class="modal-overlay hidden" id="passwordModal">
+
+    <div class="modal-card small-modal">
+
+        <div class="modal-heading">
+            <h2>Ubah password</h2>
+            <button class="modal-close" data-close>&times;</button>
+        </div>
+
+        <form id="passwordForm" class="modal-form">
+
+            <label for="oldPassword">Password Lama</label>
+            <input type="password" id="oldPassword" required>
+
+            <label for="newPassword">Password Baru</label>
+            <input type="password" id="newPassword"
+                   minlength="6" required>
+
+            <label for="confirmPassword">Konfirmasi Password</label>
+            <input type="password" id="confirmPassword"
+                   minlength="6" required>
+
+            <button type="submit" class="primary-button">
+                Simpan
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     MODAL DOKUMEN
+====================================== -->
+
+<div class="modal-overlay hidden" id="documentModal">
+
+    <div class="modal-card small-modal">
+
+        <div class="modal-heading">
+            <h2>Dokumen Pengajuan</h2>
+            <button class="modal-close" data-close>&times;</button>
+        </div>
+
+        <div id="documentModalContent"></div>
+
+    </div>
+
+</div>
+
+
+<!-- POPUP VALIDASI -->
+<div id="toastContainer"
+     class="toast-container"
+     aria-live="polite">
+</div>
+
+
+<script src="../../js/client-demo-data.js"></script>
+<script src="../../js/attachment-store.js"></script>
+<script src="../../js/notification-page.js"></script>
+<script src="../../js/profile-menu.js"></script>
+<script src="../../js/analisis.js"></script>
+
+
+</body>
+</html>
