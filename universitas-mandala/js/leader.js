@@ -230,8 +230,9 @@ document.getElementById("notificationBtn").addEventListener("click", () => {
     showPage("notification");
 });
 
-document.getElementById("profileBtn").addEventListener("click", () => {
-    showPage("profile");
+createMandalaProfileMenu({
+    triggerId: "profileBtn",
+    onSettings: () => showPage("profile")
 });
 
 document.querySelectorAll("[data-back]").forEach(button => {
@@ -1197,6 +1198,8 @@ photoInput.addEventListener("change", function() {
 
         avatar.appendChild(image);
 
+        document.getElementById("headerAvatar").replaceChildren(image.cloneNode(true));
+
         showToast("success", "Foto profil berhasil diubah.");
 
     };
@@ -1354,6 +1357,9 @@ document.getElementById("logoutBtn")
 
                 localStorage.removeItem("userRole");
                 localStorage.removeItem("userEmail");
+                localStorage.removeItem("userName");
+                localStorage.removeItem("mandalaSession");
+                sessionStorage.removeItem("mandalaSession");
                 localStorage.removeItem("leaderPassword");
 
                 window.location.href = "../../index.html";

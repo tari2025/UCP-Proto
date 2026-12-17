@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/leader.css">
+    <link rel="stylesheet" href="../../css/profile-menu.css">
 </head>
 <body>
 
@@ -26,7 +27,10 @@
                 <path d="M17 29V49M27 29V49M37 29V49M47 29V49"
                       stroke-linecap="round"/>
             </svg>
-            <h1>Manajemen Antrian Aplikasi</h1>
+            <div class="header-brand-text">
+                <h1>Manajemen Antrean Aplikasi</h1>
+                <p>Divisi IT Universitas Mandala</p>
+            </div>
         </div>
 
         <div class="header-actions">
@@ -41,14 +45,22 @@
                 <span class="notification-dot" id="notificationDot"></span>
             </button>
 
-            <button class="profile-header-btn" id="profileBtn">
-                <svg viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="7" r="4"/>
-                    <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
-                </svg>
-                <span>Leader</span>
-            </button>
+            <div class="profile-menu-anchor">
+                <button type="button" class="profile-header-btn" id="profileBtn"
+                        aria-expanded="false" aria-controls="profileMenu">
+                    <span class="header-avatar" id="headerAvatar">L</span>
+                    <span>Leader</span>
+                </button>
+                <div class="mandala-profile-menu hidden" id="profileMenu">
+                    <div class="mandala-profile-menu-heading">
+                        <strong>Leader</strong>
+                        <button type="button" id="profileMenuClose" aria-label="Tutup menu profil">×</button>
+                    </div>
+                    <p>Universitas Mandala</p>
+                    <button type="button" class="mandala-profile-menu-option" id="profileMenuSettings">Pengaturan</button>
+                    <button type="button" class="mandala-profile-menu-option mandala-profile-menu-logout" id="logoutBtn">Keluar</button>
+                </div>
+            </div>
 
         </div>
     </header>
@@ -550,12 +562,7 @@
 
             </div>
 
-            <div class="logout-area">
-                <button class="outline-button logout-main-btn"
-                        id="logoutBtn">
-                    Logout
-                </button>
-            </div>
+
 
         </section>
 
@@ -798,6 +805,7 @@
      aria-live="polite" aria-atomic="true"></div>
 
 
+<script src="../../js/profile-menu.js"></script>
 <script src="../../js/leader.js"></script>
 
 </body>
