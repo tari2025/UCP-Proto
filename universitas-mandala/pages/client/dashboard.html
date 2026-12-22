@@ -1,15 +1,16 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Client - Universitas Mandala</title>
 
-    <link rel="stylesheet" href="../../css/style.css" />
-    <link rel="stylesheet" href="../../css/client.css" />
-    <link rel="stylesheet" href="../../css/notification-page.css" />
-    <link rel="stylesheet" href="../../css/profile-menu.css" />
-
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/client.css">
+    <link rel="stylesheet" href="../../css/notification-page.css">
+    <link rel="stylesheet" href="../../css/profile-menu.css">
+    <link rel="stylesheet" href="../../css/help.css">
     <script type="text/javascript">
       (function (c, l, a, r, i, t, y) {
         c[a] =
@@ -24,262 +25,216 @@
         y.parentNode.insertBefore(t, y);
       })(window, document, "clarity", "script", "zvzasnd11k");
     </script>
-  </head>
-  <body>
-    <div class="client-app">
-      <!-- HEADER -->
-      <header class="client-header">
-        <div class="brand">
-          <svg
-            class="brand-icon"
-            viewBox="0 0 64 64"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="4"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 23L32 7L59 23H5Z" />
-            <path d="M11 29H53M11 51H53M7 57H57" />
-            <path d="M17 29V49M27 29V49M37 29V49M47 29V49" />
-          </svg>
+</head>
+<body>
 
-          <div class="brand-text">
-            <h1>Manajemen Antrean Aplikasi</h1>
-            <p>Divisi IT Universitas Mandala</p>
-          </div>
+<div class="client-app">
+
+    <!-- HEADER -->
+    <header class="client-header">
+
+        <div class="brand">
+            <svg class="brand-icon" viewBox="0 0 64 64"
+                 fill="none" stroke="currentColor" stroke-width="4"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 23L32 7L59 23H5Z"/>
+                <path d="M11 29H53M11 51H53M7 57H57"/>
+                <path d="M17 29V49M27 29V49M37 29V49M47 29V49"/>
+            </svg>
+
+            <div class="brand-text">
+                <h1>Manajemen Antrean Aplikasi</h1>
+                <p>Divisi IT Universitas Mandala</p>
+            </div>
         </div>
 
         <div class="header-actions">
-          <button
-            class="notification-button"
-            id="headerNotificationBtn"
-            aria-label="Notifikasi"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-            >
-              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-              <path d="M10 21h4" />
-            </svg>
-            <span class="notification-count" id="headerNotificationCount"
-              >1</span
-            >
-          </button>
-
-          <div class="profile-menu-anchor">
-            <button
-              type="button"
-              class="account-dropdown-trigger"
-              id="accountDropdownBtn"
-              aria-expanded="false"
-              aria-controls="profileMenu"
-              aria-label="Buka profil Client"
-            >
-              <span class="avatar-circle" id="headerAvatar">C</span>
-              <span>Client</span>
+            <button class="notification-button" id="headerNotificationBtn"
+                    aria-label="Notifikasi">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+                <span class="notification-count" id="headerNotificationCount">1</span>
             </button>
-            <div class="mandala-profile-menu hidden" id="profileMenu">
-              <div class="mandala-profile-menu-heading">
-                <strong>Client</strong>
-                <button
-                  type="button"
-                  id="profileMenuClose"
-                  aria-label="Tutup menu profil"
-                >
-                  ×
-                </button>
-              </div>
-              <p>Universitas Mandala</p>
-              <button
-                type="button"
-                class="mandala-profile-menu-option"
-                id="profileMenuSettings"
-              >
-                Pengaturan
-              </button>
-              <button
-                type="button"
-                class="mandala-profile-menu-option mandala-profile-menu-logout"
-                id="clientLogoutBtn"
-              >
-                Keluar
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
 
-      <!-- NAVIGATION -->
-      <nav class="client-navigation">
-        <button class="client-nav-link active" data-view="requests">
-          Permintaan Saya
+            <div class="profile-menu-anchor">
+            <button type="button" class="account-dropdown-trigger" id="accountDropdownBtn" aria-expanded="false" aria-controls="profileMenu"
+                    aria-label="Buka profil Client">
+                <span class="avatar-circle" id="headerAvatar">C</span>
+                <span>Client</span>
+            </button>
+                <div class="mandala-profile-menu hidden" id="profileMenu">
+                    <div class="mandala-profile-menu-heading">
+                        <strong>Client</strong>
+                        <button type="button" id="profileMenuClose" aria-label="Tutup menu profil">×</button>
+                    </div>
+                    <p>Universitas Mandala</p>
+                    <button type="button" class="mandala-profile-menu-option" id="profileMenuSettings">Pengaturan</button>
+                    <button type="button" class="mandala-profile-menu-option" id="mandalaHelpBtn" aria-haspopup="dialog" aria-controls="mandalaHelpDialog">Pusat Bantuan</button>
+                    <button type="button" class="mandala-profile-menu-option mandala-profile-menu-logout" id="clientLogoutBtn">Keluar</button>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav class="client-navigation">
+
+        <button class="client-nav-link active"
+                data-view="requests">
+            Permintaan Saya
         </button>
 
         <!-- Notifikasi dibuka sebagai halaman penuh dari ikon lonceng di header -->
-      </nav>
 
-      <main class="client-main">
+    </nav>
+
+
+    <main class="client-main">
+
         <!-- ===================================== -->
         <!-- 1. DASHBOARD CLIENT -->
         <!-- ===================================== -->
 
         <section id="requestsPage" class="client-page">
-          <div class="dashboard-card">
-            <div class="page-intro">
-              <h2>Dashboard Client</h2>
-              <p>
-                Pantau status pengajuan dan buka detail untuk melihat tindak
-                lanjut.
-              </p>
+
+            <div class="dashboard-card">
+
+                <div class="page-intro">
+
+                    <h2>Dashboard Client</h2>
+                    <p>Ajukan kebutuhan aplikasi, pantau status, dan tindak lanjuti catatan Tim Analis.</p>
+                </div>
+
+
+                <!-- STATISTIK -->
+                <div class="summary-grid">
+
+                    <button type="button" class="summary-card" data-summary-filter="all"
+                            aria-pressed="true" aria-controls="requestTableBody">
+                        <strong>Total Pengajuan</strong>
+                        <span class="summary-number" id="totalRequestCount">0</span>
+                        <span class="summary-description">Seluruh pengajuan Anda</span>
+                    </button>
+
+                    <button type="button" class="summary-card" data-summary-filter="Menunggu Review"
+                            aria-pressed="false" aria-controls="requestTableBody">
+                        <strong>Menunggu Review</strong>
+                        <span class="summary-number" id="waitingCount">0</span>
+                        <span class="summary-description">Dalam pemeriksaan analis</span>
+                    </button>
+
+                    <button type="button" class="summary-card" data-summary-filter="Perlu Revisi"
+                            aria-pressed="false" aria-controls="requestTableBody">
+                        <strong>Perlu Revisi</strong>
+                        <span class="summary-number" id="revisionCount">0</span>
+                        <span class="summary-description">Perlu tindakan Anda</span>
+                    </button>
+
+                    <button type="button" class="summary-card" data-summary-filter="Selesai"
+                            aria-pressed="false" aria-controls="requestTableBody">
+                        <strong>Selesai</strong>
+                        <span class="summary-number" id="completedCount">0</span>
+                        <span class="summary-description">Pengajuan selesai diproses</span>
+                    </button>
+
+                </div>
+
+
+                <!-- DAFTAR PERMINTAAN -->
+                <div class="request-heading">
+                    <div>
+                        <h3>Daftar Permintaan Saya</h3>
+                        <p id="requestDisplayCount">
+                            5 dari 5 pengajuan ditampilkan
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- FILTER -->
+                <div class="request-toolbar">
+
+                    <div class="filter-field search-field">
+                        <label for="requestSearch">Cari pengajuan</label>
+                        <input
+                            type="search"
+                            id="requestSearch"
+                            placeholder="Cari nama aplikasi..."
+                        >
+                    </div>
+
+                    <div class="filter-field status-field">
+                        <label for="statusFilter">Filter Status</label>
+
+                        <select id="statusFilter">
+                            <option value="all">Semua status</option>
+                            <option value="Menunggu Review">Menunggu Review</option>
+                            <option value="Perlu Revisi">Perlu Revisi</option>
+                            <option value="Siap Dikerjakan">Siap Dikerjakan</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Draf">Draf</option>
+                        </select>
+                    </div>
+
+                    <button class="primary-button submit-request-btn"
+                            id="openRequestFormBtn">
+                        <span>+</span> Ajukan Aplikasi
+                    </button>
+
+                </div>
+
+
+                <!-- TABEL PERMINTAAN -->
+                <div class="request-table-wrapper">
+
+                    <table class="request-table">
+
+                        <thead>
+                            <tr>
+                                <th>Nama Aplikasi</th>
+                                <th>Tanggal Pengajuan</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th>Detail</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="requestTableBody">
+                        </tbody>
+
+                    </table>
+
+                    <div id="requestEmpty" class="empty-message">
+                        Tidak ada pengajuan yang ditemukan.
+                    </div>
+
+                </div>
+
             </div>
 
-            <!-- STATISTIK -->
-            <div class="summary-grid">
-              <button
-                type="button"
-                class="summary-card"
-                data-summary-filter="all"
-                aria-pressed="true"
-                aria-controls="requestTableBody"
-              >
-                <strong>Total Pengajuan</strong>
-                <span class="summary-number" id="totalRequestCount">0</span>
-                <span class="summary-description">Seluruh pengajuan Anda</span>
-              </button>
-
-              <button
-                type="button"
-                class="summary-card"
-                data-summary-filter="Menunggu Review"
-                aria-pressed="false"
-                aria-controls="requestTableBody"
-              >
-                <strong>Menunggu Review</strong>
-                <span class="summary-number" id="waitingCount">0</span>
-                <span class="summary-description"
-                  >Dalam pemeriksaan analis</span
-                >
-              </button>
-
-              <button
-                type="button"
-                class="summary-card"
-                data-summary-filter="Perlu Revisi"
-                aria-pressed="false"
-                aria-controls="requestTableBody"
-              >
-                <strong>Perlu Revisi</strong>
-                <span class="summary-number" id="revisionCount">0</span>
-                <span class="summary-description">Perlu tindakan Anda</span>
-              </button>
-
-              <button
-                type="button"
-                class="summary-card"
-                data-summary-filter="Selesai"
-                aria-pressed="false"
-                aria-controls="requestTableBody"
-              >
-                <strong>Selesai</strong>
-                <span class="summary-number" id="completedCount">0</span>
-                <span class="summary-description"
-                  >Pengajuan selesai diproses</span
-                >
-              </button>
-            </div>
-
-            <!-- DAFTAR PERMINTAAN -->
-            <div class="request-heading">
-              <div>
-                <h3>Daftar Permintaan Saya</h3>
-                <p id="requestDisplayCount">5 dari 5 pengajuan ditampilkan</p>
-              </div>
-            </div>
-
-            <!-- FILTER -->
-            <div class="request-toolbar">
-              <div class="filter-field search-field">
-                <label for="requestSearch">Cari pengajuan</label>
-                <input
-                  type="search"
-                  id="requestSearch"
-                  placeholder="Cari nama aplikasi..."
-                />
-              </div>
-
-              <div class="filter-field status-field">
-                <label for="statusFilter">Filter Status</label>
-
-                <select id="statusFilter">
-                  <option value="all">Semua status</option>
-                  <option value="Menunggu Review">Menunggu Review</option>
-                  <option value="Perlu Revisi">Perlu Revisi</option>
-                  <option value="Siap Dikerjakan">Siap Dikerjakan</option>
-                  <option value="Selesai">Selesai</option>
-                  <option value="Draf">Draf</option>
-                </select>
-              </div>
-
-              <button
-                class="primary-button submit-request-btn"
-                id="openRequestFormBtn"
-              >
-                <span>+</span> Ajukan Aplikasi
-              </button>
-            </div>
-
-            <!-- TABEL PERMINTAAN -->
-            <div class="request-table-wrapper">
-              <table class="request-table">
-                <thead>
-                  <tr>
-                    <th>Nama Aplikasi</th>
-                    <th>Tanggal Pengajuan</th>
-                    <th>Deadline</th>
-                    <th>Status</th>
-                    <th>Detail</th>
-                  </tr>
-                </thead>
-
-                <tbody id="requestTableBody"></tbody>
-              </table>
-
-              <div id="requestEmpty" class="empty-message">
-                Tidak ada pengajuan yang ditemukan.
-              </div>
-            </div>
-          </div>
         </section>
 
+
         <section id="requestDetailPage" class="client-page hidden">
-          <div class="form-page-card">
-            <button
-              type="button"
-              class="page-back-button"
-              id="backFromDetailBtn"
-            >
-              ← Kembali ke Permintaan Saya
-            </button>
-            <div class="page-intro">
-              <h2>Detail Pengajuan</h2>
-              <p id="requestDetailSubtitle"></p>
+            <div class="form-page-card">
+                <button type="button" class="page-back-button" id="backFromDetailBtn">← Kembali ke Permintaan Saya</button>
+                <div class="page-intro">
+
+                    <h2>Detail Pengajuan</h2>
+                    <p id="requestDetailSubtitle"></p>
+                    <p>Lihat informasi dan dokumen pengajuan yang telah selesai.</p>
+                </div>
+                <div class="detail-table-wrapper" id="requestDetailContent"></div>
+                <div class="detail-attachments" id="detailAttachmentList"></div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-button" id="closeDetailBtn">Kembali</button>
+                </div>
             </div>
-            <div class="detail-table-wrapper" id="requestDetailContent"></div>
-            <div class="detail-attachments" id="detailAttachmentList"></div>
-            <div class="form-actions">
-              <button
-                type="button"
-                class="secondary-button"
-                id="closeDetailBtn"
-              >
-                Kembali
-              </button>
-            </div>
-          </div>
         </section>
 
         <!-- ===================================== -->
@@ -287,336 +242,201 @@
         <!-- ===================================== -->
 
         <section id="requestFormPage" class="client-page hidden">
-          <div class="form-page-card">
-            <button type="button" class="page-back-button" id="backFromFormBtn">
-              ← Kembali ke Permintaan Saya
-            </button>
-            <div class="page-intro">
-              <h2>Ajukan Permintaan Aplikasi Baru</h2>
-              <p id="formIntro">
-                Lengkapi informasi aplikasi dan dokumen. Tanda * wajib diisi
-                saat dikirim.
-              </p>
+
+            <div class="form-page-card">
+                <button type="button" class="page-back-button" id="backFromFormBtn">← Kembali ke Permintaan Saya</button>
+                <div class="page-intro">
+
+                    <h2>Ajukan Permintaan Aplikasi Baru</h2>
+                    <p id="formIntro">Lengkapi informasi aplikasi dan dokumen. Tanda * wajib diisi saat dikirim.</p>
+                </div>
+
+
+                <div class="revision-notice hidden" id="formRevisionNote" role="status"></div>
+                <form id="applicationForm" novalidate>
+
+                    <div class="application-form-grid">
+
+                        <div class="form-field full-width">
+                            <label for="appName">Nama aplikasi *</label>
+                            <input type="text" id="appName"
+                                   placeholder="Masukkan nama aplikasi">
+                            <small class="field-error" id="appNameError"></small>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <div class="mandala-label-help"><label for="unitName">Unit pengusul *</label> <button type="button" class="mandala-info-btn" data-help-tip="Pilih unit atau bagian universitas yang mengajukan pengembangan aplikasi." aria-label="Bantuan: Unit pengusul" aria-expanded="false">i</button></div>
+                            <select id="unitName" name="unitPengusul" aria-describedby="unitNameError">
+                                <option value="">Pilih unit pengusul</option>
+                            </select>
+                            <small class="field-error" id="unitNameError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="picName">Nama PIC *</label> <button type="button" class="mandala-info-btn" data-help-tip="PIC adalah orang yang bertanggung jawab atas pengajuan dan dapat dihubungi oleh Tim Analis." aria-label="Bantuan: Nama PIC" aria-expanded="false">i</button></div>
+                            <input type="text" id="picName"
+                                   placeholder="Nama penanggung jawab">
+                            <small class="field-error" id="picNameError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="picContact">Kontak PIC *</label>
+                            <input type="text" id="picContact"
+                                   placeholder="Nomor telepon atau email">
+                            <small class="field-error" id="picContactError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="appPurpose">Tujuan aplikasi *</label> <button type="button" class="mandala-info-btn" data-help-tip="Jelaskan manfaat yang ingin dicapai. Contoh: memudahkan pengajuan surat aktif kuliah." aria-label="Bantuan: Tujuan aplikasi" aria-expanded="false">i</button></div>
+                            <input type="text" id="appPurpose"
+                                   placeholder="Tujuan pengembangan aplikasi">
+                            <small class="field-error" id="appPurposeError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="appUsers">Calon pengguna *</label> <button type="button" class="mandala-info-btn" data-help-tip="Tuliskan siapa yang akan menggunakan aplikasi, misalnya mahasiswa, dosen, atau staf akademik." aria-label="Bantuan: Calon pengguna" aria-expanded="false">i</button></div>
+                            <input type="text" id="appUsers"
+                                   placeholder="Pengguna yang akan memakai aplikasi">
+                            <small class="field-error" id="appUsersError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="appDeadline">Deadline *</label> <button type="button" class="mandala-info-btn" data-help-tip="Masukkan tanggal target kebutuhan aplikasi; pengajuan tetap melalui pemeriksaan dan penjadwalan." aria-label="Bantuan: Deadline" aria-expanded="false">i</button></div>
+                            <input type="date" id="appDeadline">
+                            <small class="field-error" id="appDeadlineError"></small>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <div class="mandala-label-help"><label for="appDescription">Deskripsi aplikasi *</label> <button type="button" class="mandala-info-btn" data-help-tip="Jelaskan kebutuhan, fitur utama, dan gambaran alur proses bisnis secara singkat." aria-label="Bantuan: Deskripsi aplikasi" aria-expanded="false">i</button></div>
+                            <textarea id="appDescription"
+                                      placeholder="Jelaskan kebutuhan aplikasi dan proses yang ingin dibantu..."></textarea>
+                            <small class="field-error" id="appDescriptionError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="officialLetter">Surat permohonan resmi *</label> <button type="button" class="mandala-info-btn" data-help-tip="Unggah surat permohonan resmi dari unit pengusul. Format yang diterima: PDF, DOC, atau DOCX." aria-label="Bantuan: Surat permohonan resmi" aria-expanded="false">i</button></div>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="officialLetter" class="attachment-file-input" multiple tabindex="-1" aria-hidden="true"
+                                       accept=".pdf,.doc,.docx">
+                                <button type="button" class="attachment-picker-button" id="officialLetterPickBtn" aria-label="Tambah file surat permohonan resmi">+ Tambah file</button>
+                                <span class="attachment-count" id="officialLetterCount" aria-live="polite">0 file</span>
+                            </div>
+                            <p class="field-hint">Pilih beberapa file sekaligus (Ctrl + klik) atau gunakan Tambah file berulang kali.</p>
+                            <div class="attachment-list" id="officialLetterName" aria-live="polite"></div>
+                            <small class="field-error" id="officialLetterError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="businessProcess">Lampiran proses bisnis utama *</label> <button type="button" class="mandala-info-btn" data-help-tip="Unggah alur kerja atau dokumen proses yang menjelaskan bagaimana aplikasi digunakan." aria-label="Bantuan: Lampiran proses bisnis utama" aria-expanded="false">i</button></div>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="businessProcess" class="attachment-file-input" multiple tabindex="-1" aria-hidden="true"
+                                       accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+                                <button type="button" class="attachment-picker-button" id="businessProcessPickBtn" aria-label="Tambah file lampiran proses bisnis utama">+ Tambah file</button>
+                                <span class="attachment-count" id="businessProcessCount" aria-live="polite">0 file</span>
+                            </div>
+                            <p class="field-hint">Pilih beberapa file sekaligus (Ctrl + klik) atau gunakan Tambah file berulang kali.</p>
+                            <div class="attachment-list" id="businessProcessName" aria-live="polite"></div>
+                            <small class="field-error" id="businessProcessError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="supportingDocument">Lampiran pendukung (opsional)</label> <button type="button" class="mandala-info-btn" data-help-tip="Tambahkan dokumen pendukung, seperti mockup, contoh data, atau referensi jika tersedia." aria-label="Bantuan: Lampiran pendukung" aria-expanded="false">i</button></div>
+                            <div class="file-input-wrapper">
+                                <input type="file" id="supportingDocument" class="attachment-file-input" multiple tabindex="-1" aria-hidden="true"
+                                       accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xlsx,.xls">
+                                <button type="button" class="attachment-picker-button" id="supportingDocumentPickBtn" aria-label="Tambah file lampiran pendukung">+ Tambah file</button>
+                                <span class="attachment-count" id="supportingDocumentCount" aria-live="polite">0 file</span>
+                            </div>
+                            <p class="field-hint">Pilih beberapa file sekaligus (Ctrl + klik) atau gunakan Tambah file berulang kali.</p>
+                            <div class="attachment-list" id="supportingDocumentName" aria-live="polite"></div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION FORM -->
+                    <div class="form-actions">
+
+                        <button type="submit"
+                                class="primary-button"
+                                id="submitRequestBtn">
+                            Kirim Permintaan
+                        </button>
+
+                        <button type="button"
+                                class="secondary-button"
+                                id="saveDraftBtn">
+                            Simpan sebagai Draf
+                        </button>
+
+                        <button type="button"
+                                class="secondary-button"
+                                id="cancelFormBtn">
+                            Batal
+                        </button>
+
+                    </div>
+
+                </form>
+
             </div>
 
-            <div
-              class="revision-notice hidden"
-              id="formRevisionNote"
-              role="status"
-            ></div>
-            <form id="applicationForm" novalidate>
-              <div class="application-form-grid">
-                <div class="form-field full-width">
-                  <label for="appName">Nama aplikasi *</label>
-                  <input
-                    type="text"
-                    id="appName"
-                    placeholder="Masukkan nama aplikasi"
-                  />
-                  <small class="field-error" id="appNameError"></small>
-                </div>
-
-                <div class="form-field full-width">
-                  <label for="unitName">Unit pengusul *</label>
-                  <select
-                    id="unitName"
-                    name="unitPengusul"
-                    aria-describedby="unitNameError"
-                  >
-                    <option value="">Pilih unit pengusul</option>
-                  </select>
-                  <small class="field-error" id="unitNameError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="picName">Nama PIC *</label>
-                  <input
-                    type="text"
-                    id="picName"
-                    placeholder="Nama penanggung jawab"
-                  />
-                  <small class="field-error" id="picNameError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="picContact">Kontak PIC *</label>
-                  <input
-                    type="text"
-                    id="picContact"
-                    placeholder="Nomor telepon atau email"
-                  />
-                  <small class="field-error" id="picContactError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="appPurpose">Tujuan aplikasi *</label>
-                  <input
-                    type="text"
-                    id="appPurpose"
-                    placeholder="Tujuan pengembangan aplikasi"
-                  />
-                  <small class="field-error" id="appPurposeError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="appUsers">Calon pengguna *</label>
-                  <input
-                    type="text"
-                    id="appUsers"
-                    placeholder="Pengguna yang akan memakai aplikasi"
-                  />
-                  <small class="field-error" id="appUsersError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="appDeadline">Deadline *</label>
-                  <input type="date" id="appDeadline" />
-                  <small class="field-error" id="appDeadlineError"></small>
-                </div>
-
-                <div class="form-field full-width">
-                  <label for="appDescription">Deskripsi aplikasi *</label>
-                  <textarea
-                    id="appDescription"
-                    placeholder="Jelaskan kebutuhan aplikasi dan proses yang ingin dibantu..."
-                  ></textarea>
-                  <small class="field-error" id="appDescriptionError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="officialLetter">Surat permohonan resmi *</label>
-                  <div class="file-input-wrapper">
-                    <input
-                      type="file"
-                      id="officialLetter"
-                      class="attachment-file-input"
-                      multiple
-                      tabindex="-1"
-                      aria-hidden="true"
-                      accept=".pdf,.doc,.docx"
-                    />
-                    <button
-                      type="button"
-                      class="attachment-picker-button"
-                      id="officialLetterPickBtn"
-                      aria-label="Tambah file surat permohonan resmi"
-                    >
-                      + Tambah file
-                    </button>
-                    <span
-                      class="attachment-count"
-                      id="officialLetterCount"
-                      aria-live="polite"
-                      >0 file</span
-                    >
-                  </div>
-                  <p class="field-hint">
-                    Pilih beberapa file sekaligus (Ctrl + klik) atau gunakan
-                    Tambah file berulang kali.
-                  </p>
-                  <div
-                    class="attachment-list"
-                    id="officialLetterName"
-                    aria-live="polite"
-                  ></div>
-                  <small class="field-error" id="officialLetterError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="businessProcess"
-                    >Lampiran proses bisnis utama *</label
-                  >
-                  <div class="file-input-wrapper">
-                    <input
-                      type="file"
-                      id="businessProcess"
-                      class="attachment-file-input"
-                      multiple
-                      tabindex="-1"
-                      aria-hidden="true"
-                      accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
-                    />
-                    <button
-                      type="button"
-                      class="attachment-picker-button"
-                      id="businessProcessPickBtn"
-                      aria-label="Tambah file lampiran proses bisnis utama"
-                    >
-                      + Tambah file
-                    </button>
-                    <span
-                      class="attachment-count"
-                      id="businessProcessCount"
-                      aria-live="polite"
-                      >0 file</span
-                    >
-                  </div>
-                  <p class="field-hint">
-                    Pilih beberapa file sekaligus (Ctrl + klik) atau gunakan
-                    Tambah file berulang kali.
-                  </p>
-                  <div
-                    class="attachment-list"
-                    id="businessProcessName"
-                    aria-live="polite"
-                  ></div>
-                  <small class="field-error" id="businessProcessError"></small>
-                </div>
-
-                <div class="form-field">
-                  <label for="supportingDocument"
-                    >Lampiran pendukung (opsional)</label
-                  >
-                  <div class="file-input-wrapper">
-                    <input
-                      type="file"
-                      id="supportingDocument"
-                      class="attachment-file-input"
-                      multiple
-                      tabindex="-1"
-                      aria-hidden="true"
-                      accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.xlsx,.xls"
-                    />
-                    <button
-                      type="button"
-                      class="attachment-picker-button"
-                      id="supportingDocumentPickBtn"
-                      aria-label="Tambah file lampiran pendukung"
-                    >
-                      + Tambah file
-                    </button>
-                    <span
-                      class="attachment-count"
-                      id="supportingDocumentCount"
-                      aria-live="polite"
-                      >0 file</span
-                    >
-                  </div>
-                  <p class="field-hint">
-                    Pilih beberapa file sekaligus (Ctrl + klik) atau gunakan
-                    Tambah file berulang kali.
-                  </p>
-                  <div
-                    class="attachment-list"
-                    id="supportingDocumentName"
-                    aria-live="polite"
-                  ></div>
-                </div>
-              </div>
-
-              <!-- ACTION FORM -->
-              <div class="form-actions">
-                <button
-                  type="submit"
-                  class="primary-button"
-                  id="submitRequestBtn"
-                >
-                  Kirim Permintaan
-                </button>
-
-                <button
-                  type="button"
-                  class="secondary-button"
-                  id="saveDraftBtn"
-                >
-                  Simpan sebagai Draf
-                </button>
-
-                <button
-                  type="button"
-                  class="secondary-button"
-                  id="cancelFormBtn"
-                >
-                  Batal
-                </button>
-              </div>
-            </form>
-          </div>
         </section>
+
 
         <!-- ===================================== -->
         <!-- 3. NOTIFIKASI CLIENT -->
         <!-- ===================================== -->
 
-        <section
-          id="clientNotificationsPage"
-          class="client-page full-notification-page hidden"
-        >
-          <div class="full-notification-header">
-            <div class="full-notification-title">
-              <button
-                type="button"
-                class="full-notification-back"
-                id="backFromNotifications"
-                aria-label="Kembali"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                >
-                  <path d="M15 18L9 12L15 6" />
-                </svg>
-              </button>
-              <h2>Notifikasi</h2>
+        <section id="clientNotificationsPage" class="client-page full-notification-page hidden">
+            <div class="full-notification-header">
+                <div class="full-notification-title">
+                    <button type="button" class="full-notification-back" id="backFromNotifications" aria-label="Kembali">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M15 18L9 12L15 6"/>
+                        </svg>
+                    </button>
+                    <h2>Notifikasi</h2>
+                </div>
+                <div class="full-notification-summary">
+                    <button type="button" class="full-notification-text-action" id="markAllNotificationsRead">
+                        Tandai semua dibaca
+                    </button>
+                    <span id="notificationUnreadCount" aria-live="polite">0 belum dibaca</span>
+                </div>
             </div>
-            <div class="full-notification-summary">
-              <button
-                type="button"
-                class="full-notification-text-action"
-                id="markAllNotificationsRead"
-              >
-                Tandai semua dibaca
-              </button>
-              <span id="notificationUnreadCount" aria-live="polite"
-                >0 belum dibaca</span
-              >
+            <p class="mandala-page-description">Lihat informasi perubahan status dan tindak lanjut pengajuan.</p>
+            <div class="full-notification-list" id="fullNotificationList">
+                <!-- Isi awal: daftar dinamis menggantikan data ini saat JavaScript aktif. -->
+                <article class="full-notification-item unread">
+                    <div class="full-notification-message">
+                        <p>Pengajuan Anda Perlu Revisi</p>
+                        <p class="full-notification-description">Peminjaman Ruang Kelas perlu direvisi. Silakan cek catatan revisi pada menu Permintaan Saya.</p>
+                    </div>
+                    <span class="full-notification-time">Hari ini, 15:20</span>
+                </article>
+                <article class="full-notification-item unread">
+                    <div class="full-notification-message">
+                        <p>Pengajuan Siap Dikerjakan</p>
+                        <p class="full-notification-description">Aplikasi KKN Online telah lolos pemeriksaan dan masuk antrean pengerjaan.</p>
+                    </div>
+                    <span class="full-notification-time">Hari ini</span>
+                </article>
+                <article class="full-notification-item read">
+                    <div class="full-notification-message">
+                        <p>Pengajuan Selesai</p>
+                        <p class="full-notification-description">E-Surat Rektorat telah selesai diproses. Detail pengajuan dapat dilihat pada menu Permintaan Saya.</p>
+                    </div>
+                    <span class="full-notification-time">Kemarin</span>
+                </article>
+                <article class="full-notification-item read">
+                    <div class="full-notification-message">
+                        <p>Informasi Sistem</p>
+                        <p class="full-notification-description">Pemeliharaan sistem akan diinformasikan melalui halaman notifikasi.</p>
+                    </div>
+                    <span class="full-notification-time">10 Nov 2026</span>
+                </article>
             </div>
-          </div>
-          <div class="full-notification-list" id="fullNotificationList">
-            <!-- Isi awal: daftar dinamis menggantikan data ini saat JavaScript aktif. -->
-            <article class="full-notification-item unread">
-              <div class="full-notification-message">
-                <p>Pengajuan Anda Perlu Revisi</p>
-                <p class="full-notification-description">
-                  Peminjaman Ruang Kelas perlu direvisi. Silakan cek catatan
-                  revisi pada menu Permintaan Saya.
-                </p>
-              </div>
-              <span class="full-notification-time">Hari ini, 15:20</span>
-            </article>
-            <article class="full-notification-item unread">
-              <div class="full-notification-message">
-                <p>Pengajuan Siap Dikerjakan</p>
-                <p class="full-notification-description">
-                  Aplikasi KKN Online telah lolos pemeriksaan dan masuk antrean
-                  pengerjaan.
-                </p>
-              </div>
-              <span class="full-notification-time">Hari ini</span>
-            </article>
-            <article class="full-notification-item read">
-              <div class="full-notification-message">
-                <p>Pengajuan Selesai</p>
-                <p class="full-notification-description">
-                  E-Surat Rektorat telah selesai diproses. Detail pengajuan
-                  dapat dilihat pada menu Permintaan Saya.
-                </p>
-              </div>
-              <span class="full-notification-time">Kemarin</span>
-            </article>
-            <article class="full-notification-item read">
-              <div class="full-notification-message">
-                <p>Informasi Sistem</p>
-                <p class="full-notification-description">
-                  Pemeliharaan sistem akan diinformasikan melalui halaman
-                  notifikasi.
-                </p>
-              </div>
-              <span class="full-notification-time">10 Nov 2026</span>
-            </article>
-          </div>
         </section>
 
         <!-- ===================================== -->
@@ -625,147 +445,173 @@
         <!-- ===================================== -->
 
         <section id="profilePage" class="client-page hidden">
-          <div class="profile-page-title">
-            <button class="back-button" data-back>‹</button>
-            <h2>Profil</h2>
-          </div>
 
-          <div class="profile-content">
-            <div class="profile-photo-area">
-              <div class="profile-avatar" id="profileAvatar">
-                <svg
-                  viewBox="0 0 120 120"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="7"
-                >
-                  <circle cx="60" cy="60" r="53" />
-                  <circle cx="60" cy="43" r="18" />
-                  <path d="M22 103c3-23 17-34 38-34s35 11 38 34" />
-                </svg>
-              </div>
-
-              <input
-                type="file"
-                id="profilePhotoInput"
-                accept="image/*"
-                hidden
-              />
-
-              <button class="primary-button" id="changeProfilePhotoBtn">
-                Ubah foto
-              </button>
+            <div class="profile-page-title">
+                <button class="back-button" data-back>
+                    ‹
+                </button>
+                <h2>Profil</h2>
             </div>
 
-            <div class="profile-information-panel">
-              <div class="profile-information">
-                <strong>Informasi Akun</strong>
+            <p class="mandala-page-description">Lihat dan perbarui informasi akun, foto profil, serta password.</p>
+            <div class="profile-content">
 
-                <p>
-                  <span>Nama Lengkap</span><b>:</b>
-                  <span id="profileFullName">Client Mandala</span>
-                </p>
+                <div class="profile-photo-area">
 
-                <p>
-                  <span>Role</span><b>:</b>
-                  <span>Client</span>
-                </p>
+                    <div class="profile-avatar" id="profileAvatar">
+                        <svg viewBox="0 0 120 120" fill="none"
+                             stroke="currentColor" stroke-width="7">
+                            <circle cx="60" cy="60" r="53"/>
+                            <circle cx="60" cy="43" r="18"/>
+                            <path d="M22 103c3-23 17-34 38-34s35 11 38 34"/>
+                        </svg>
+                    </div>
 
-                <p>
-                  <span>Username</span><b>:</b>
-                  <span id="profileUsername">client01</span>
-                </p>
+                    <input type="file" id="profilePhotoInput"
+                           accept="image/*" hidden>
 
-                <p>
-                  <span>Email</span><b>:</b>
-                  <span id="profileEmail">client@mandala.ac.id</span>
-                </p>
-              </div>
+                    <button class="primary-button"
+                            id="changeProfilePhotoBtn">
+                        Ubah foto
+                    </button>
 
-              <div class="profile-buttons">
-                <button class="primary-button" id="editClientProfileBtn">
-                  Ubah profil
-                </button>
+                </div>
 
-                <button class="primary-button" id="changeClientPasswordBtn">
-                  Ubah password
-                </button>
-              </div>
+
+                <div class="profile-information-panel">
+
+                    <div class="profile-information">
+                        <strong>Informasi Akun</strong>
+
+                        <p><span>Nama Lengkap</span><b>:</b>
+                            <span id="profileFullName">Client Mandala</span>
+                        </p>
+
+                        <p><span>Role</span><b>:</b>
+                            <span>Client</span>
+                        </p>
+
+                        <p><span>Username</span><b>:</b>
+                            <span id="profileUsername">client01</span>
+                        </p>
+
+                        <p><span>Email</span><b>:</b>
+                            <span id="profileEmail">client@mandala.ac.id</span>
+                        </p>
+                    </div>
+
+                    <div class="profile-buttons">
+
+                        <button class="primary-button"
+                                id="editClientProfileBtn">
+                            Ubah profil
+                        </button>
+
+                        <button class="primary-button"
+                                id="changeClientPasswordBtn">
+                            Ubah password
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
-          </div>
+
+
         </section>
-      </main>
-    </div>
 
-    <!-- ===================================== -->
-    <!-- MODAL UBAH PROFIL -->
-    <!-- ===================================== -->
+    </main>
 
-    <div class="modal-overlay hidden" id="editProfileModal">
-      <div class="modal-card small-modal">
+</div>
+
+
+<!-- ===================================== -->
+<!-- MODAL UBAH PROFIL -->
+<!-- ===================================== -->
+
+<div class="modal-overlay hidden" id="editProfileModal">
+
+    <div class="modal-card small-modal">
+
         <div class="modal-heading">
-          <h2>Ubah profil</h2>
-          <button class="modal-close" data-close>&times;</button>
+            <h2>Ubah profil</h2>
+            <button class="modal-close" data-close>&times;</button>
         </div>
 
         <form id="editProfileForm" class="modal-form">
-          <label for="editClientName">Nama Lengkap</label>
-          <input type="text" id="editClientName" required />
 
-          <label for="editClientUsername">Username</label>
-          <input type="text" id="editClientUsername" required />
+            <label for="editClientName">Nama Lengkap</label>
+            <input type="text" id="editClientName" required>
 
-          <label for="editClientEmail">Email</label>
-          <input type="email" id="editClientEmail" required />
+            <label for="editClientUsername">Username</label>
+            <input type="text" id="editClientUsername" required>
 
-          <button type="submit" class="primary-button">Simpan</button>
+            <label for="editClientEmail">Email</label>
+            <input type="email" id="editClientEmail" required>
+
+            <button type="submit" class="primary-button">
+                Simpan
+            </button>
+
         </form>
-      </div>
+
     </div>
 
-    <!-- ===================================== -->
-    <!-- MODAL UBAH PASSWORD -->
-    <!-- ===================================== -->
+</div>
 
-    <div class="modal-overlay hidden" id="clientPasswordModal">
-      <div class="modal-card small-modal">
+
+<!-- ===================================== -->
+<!-- MODAL UBAH PASSWORD -->
+<!-- ===================================== -->
+
+<div class="modal-overlay hidden" id="clientPasswordModal">
+
+    <div class="modal-card small-modal">
+
         <div class="modal-heading">
-          <h2>Ubah password</h2>
-          <button class="modal-close" data-close>&times;</button>
+            <h2>Ubah password</h2>
+            <button class="modal-close" data-close>&times;</button>
         </div>
 
         <form id="clientPasswordForm" class="modal-form">
-          <label for="clientOldPassword">Password Lama</label>
-          <input type="password" id="clientOldPassword" required />
 
-          <label for="clientNewPassword">Password Baru</label>
-          <input
-            type="password"
-            id="clientNewPassword"
-            minlength="6"
-            required
-          />
+            <label for="clientOldPassword">Password Lama</label>
+            <input type="password" id="clientOldPassword" required>
 
-          <label for="clientConfirmPassword">Konfirmasi Password</label>
-          <input
-            type="password"
-            id="clientConfirmPassword"
-            minlength="6"
-            required
-          />
+            <label for="clientNewPassword">Password Baru</label>
+            <input type="password" id="clientNewPassword"
+                   minlength="6" required>
 
-          <button type="submit" class="primary-button">Simpan</button>
+            <label for="clientConfirmPassword">Konfirmasi Password</label>
+            <input type="password" id="clientConfirmPassword"
+                   minlength="6" required>
+
+            <button type="submit" class="primary-button">
+                Simpan
+            </button>
+
         </form>
-      </div>
+
     </div>
 
-    <!-- POPUP VALIDASI -->
-    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</div>
 
-    <script src="../../js/client-demo-data.js"></script>
-    <script src="../../js/attachment-store.js"></script>
-    <script src="../../js/notification-page.js"></script>
-    <script src="../../js/profile-menu.js"></script>
-    <script src="../../js/client.js"></script>
-  </body>
+
+<!-- POPUP VALIDASI -->
+<div id="toastContainer"
+     class="toast-container"
+     aria-live="polite">
+</div>
+
+
+<script src="../../js/client-demo-data.js"></script>
+<script src="../../js/attachment-store.js"></script>
+<script src="../../js/notification-page.js"></script>
+<script src="../../js/profile-menu.js"></script>
+<script src="../../js/client.js"></script>
+<script src="../../js/help.js" data-role="client"></script>
+
+
+</body>
 </html>

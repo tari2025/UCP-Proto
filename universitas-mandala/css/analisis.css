@@ -407,6 +407,37 @@ button {
     font-weight: 700;
 }
 
+/* Penanda riwayat revisi berada di bawah nama aplikasi, tanpa kolom tambahan. */
+.revision-history-badge {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 5px;
+    padding: 3px 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: normal;
+}
+.revision-history-badge--initial {
+    background: #F1F5F9;
+    border-color: #DAE2EA;
+    color: #475569;
+}
+.revision-history-badge--pending {
+    background: #FEE2E2;
+    border-color: #F4B8B8;
+    color: #991B1B;
+}
+.revision-history-badge--submitted {
+    background: #FFEDD5;
+    border-color: #FED0A6;
+    color: #92400E;
+}
+
+
 .table-status {
     color: var(--ocean);
     font-weight: 600;

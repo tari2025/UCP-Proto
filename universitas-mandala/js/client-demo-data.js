@@ -144,7 +144,8 @@ const mandalaRevisionDemo = {
     name: "Portal Pengajuan Surat Aktif Kuliah",
     applicationDate: "16-12-2026",
     deadline: "28-02-2027",
-    status: "Perlu Revisi",
+    status: "Menunggu Review",
+    demoRevisionStatusCorrected: true,
     note: "Ada catatan revisi",
     unit: "Akademik",
     pic: "PIC Akademik",
@@ -175,6 +176,14 @@ const mandalaRevisionDemo = {
         }
     }
 };
+
+// Perubahan nama khusus pengajuan "deni" dari Fakultas Teknik, bukan pengajuan lain.
+function mandalaRenameDeniApplication(item) {
+    if (String(item.name || "").trim().toLowerCase() !== "deni"
+        || String(item.unit || "").trim().toLowerCase() !== "fakultas teknik") return false;
+    item.name = "Aplikasi Absen TI";
+    return true;
+}
 
 function mandalaReadClientRequests() {
     const key = "mandalaClientRequests";
@@ -212,6 +221,24 @@ function mandalaReadClientRequests() {
         } catch (error) {
             console.warn("Notifikasi demo tidak bisa ditambahkan:", error);
         }
+    }
+    // Koreksi satu kali untuk data contoh lama yang sudah dikirim ulang tetapi salah status.
+    for (const item of items) {
+        if (mandalaRenameDeniApplication(item)) changed = true;
+        if (item.demoKey !== mandalaRevisionDemo.demoKey || item.demoRevisionStatusCorrected) continue;
+        if (item.status === "Perlu Revisi" && Number(item.submissionVersion) === 2
+            && item.previousSubmission && !item.submittedAt) {
+            let alreadyReviewed = false;
+            try {
+                const analysts = JSON.parse(localStorage.getItem("mandalaAnalystApplications") || "[]");
+                alreadyReviewed = Array.isArray(analysts) && analysts.some(app =>
+                    (Number(app.clientRequestId) === Number(item.id) || app.name === item.name) &&
+                    Boolean(app.reviewedAt));
+            } catch (_) { /* Gunakan koreksi data contoh bila data analis lama belum tersedia. */ }
+            if (!alreadyReviewed) item.status = "Menunggu Review";
+        }
+        item.demoRevisionStatusCorrected = true;
+        changed = true;
     }
     if (changed) {
         try { localStorage.setItem(key, JSON.stringify(items)); }

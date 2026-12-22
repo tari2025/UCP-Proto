@@ -317,6 +317,42 @@ const additionalUnreadDemoApplications = [
             { label: "Lampiran Proses Bisnis", name: "alur-pengaduan-fasilitas.pdf" }
         ],
         note: "", urgency: "", decision: "", readiness: []
+    },
+    {
+        demoKey: "demo-peminjaman-peralatan-laboratorium",
+        name: "Portal Peminjaman Peralatan Laboratorium",
+        unit: "Fakultas Teknik",
+        status: "Menunggu Review",
+        viewed: false,
+        pic: "PIC Laboratorium",
+        contact: "laboratorium@mandala.ac.id",
+        deadline: "20-02-2027",
+        purpose: "Mempermudah permohonan peminjaman dan pengembalian peralatan laboratorium.",
+        users: "Mahasiswa, dosen, dan pengelola laboratorium",
+        description: "Aplikasi untuk melihat ketersediaan alat, mengajukan pinjaman, serta mencatat persetujuan dan pengembalian alat.",
+        documents: [
+            { label: "Surat Permohonan Resmi", name: "surat-peminjaman-peralatan-laboratorium.pdf" },
+            { label: "Lampiran Proses Bisnis", name: "alur-peminjaman-peralatan-laboratorium.pdf" }
+        ],
+        note: "", urgency: "", decision: "", readiness: []
+    },
+    {
+        demoKey: "demo-pengajuan-izin-kegiatan-mahasiswa",
+        name: "Sistem Pengajuan Izin Kegiatan Mahasiswa",
+        unit: "Kemahasiswaan",
+        status: "Menunggu Review",
+        viewed: false,
+        pic: "PIC Kemahasiswaan",
+        contact: "kemahasiswaan@mandala.ac.id",
+        deadline: "25-02-2027",
+        purpose: "Mempermudah pengajuan dan pemantauan izin kegiatan mahasiswa secara digital.",
+        users: "Mahasiswa, pengurus organisasi, dan staf kemahasiswaan",
+        description: "Sistem pengajuan izin kegiatan, unggah proposal, pemeriksaan persyaratan, serta pelacakan hasil persetujuan.",
+        documents: [
+            { label: "Surat Permohonan Resmi", name: "surat-pengajuan-izin-kegiatan.pdf" },
+            { label: "Lampiran Proses Bisnis", name: "alur-pengajuan-izin-kegiatan.pdf" }
+        ],
+        note: "", urgency: "", decision: "", readiness: []
     }
 ];
 
@@ -419,6 +455,17 @@ function clientMatch(application, records) {
 
 function syncIncomingClientRequests() {
     const clientRequests = clientRequestsFromStorage();
+    // Koreksi salinan pengajuan yang sudah tersimpan, tanpa mengubah status/isi pengajuan lain.
+    for (const app of applications) {
+        mandalaRenameDeniApplication(app);
+        if (app.name === mandalaRevisionDemo.name
+            && app.status === "Perlu Revisi"
+            && Number(app.submissionVersion) === 2
+            && app.previousSubmission && !app.clientSubmittedAt && !app.reviewedAt) {
+            app.status = "Menunggu Review";
+            if (app.decision === "Perlu Revisi") app.decision = "";
+        }
+    }
     for (const request of clientRequests) {
         if (request.status === "Draf") continue;
         let app = applications.find(item => item.clientRequestId != null && Number(item.clientRequestId) === Number(request.id));
@@ -836,6 +883,33 @@ function getApplicationAction(application) {
     };
 }
 
+// Badge hanya menunjukkan tahap revisi; aksi Lihat tetap menggunakan alur lama.
+function getRevisionBadge(application) {
+    const hasPrevious = Boolean(application.previousSubmission);
+    // Status Perlu Revisi berarti masih menunggu kiriman perbaikan Client.
+    if (application.status === "Perlu Revisi") {
+        return {
+            label: "Belum Direvisi",
+            type: "pending",
+            title: "Menunggu Client mengirim hasil perbaikan."
+        };
+    }
+    if (hasPrevious) {
+        const version = Number(application.submissionVersion);
+        const revisionNumber = Number.isInteger(version) && version >= 2 ? version - 1 : 1;
+        return {
+            label: `Revisi ke-${revisionNumber}`,
+            type: "submitted",
+            title: "Pengajuan telah dikirim kembali dan memiliki versi sebelumnya."
+        };
+    }
+    return {
+        label: "Pengajuan Awal",
+        type: "initial",
+        title: "Pengajuan pertama, belum memiliki riwayat revisi."
+    };
+}
+
 /* ==========================================================
    14. RENDER TABEL PENGAJUAN
 ========================================================== */
@@ -893,6 +967,7 @@ function renderApplications() {
         const row = document.createElement("tr");
 
         const action = getApplicationAction(application);
+        const revisionBadge = getRevisionBadge(application);
 
         const viewedText = application.viewed
             ? "Sudah Dilihat"
@@ -902,6 +977,8 @@ function renderApplications() {
         row.innerHTML = `
             <td class="application-name">
                 ${escapeHTML(application.name)}
+                <span class="revision-history-badge revision-history-badge--${revisionBadge.type}"
+                      title="${escapeHTML(revisionBadge.title)}">${escapeHTML(revisionBadge.label)}</span>
             </td>
 
             <td>
@@ -1002,6 +1079,7 @@ function openReview(applicationId, readOnly = false, updateUrl = true) {
         fillAssessmentFromApplication(application);
         loadAssessmentDraft("");
     }
+    updateAssessmentGuidance("review");
     document.getElementById("reviewPageSubtitle").textContent = readOnly
         ? "Detail pengajuan · Lihat hasil penilaian yang telah dikirim."
         : "Status: " + application.status + " · Data Client hanya dapat dilihat. Isi hasil penilaian, lalu simpan atau kirim.";
@@ -1185,7 +1263,7 @@ const analystNotificationPage = createMandalaNotificationPage({
     defaults: [
         {id: "new-app", title: "Pengajuan Baru Menunggu Review", description: "Portal Alumni telah masuk ke antrean dan siap diperiksa.", date: "Hari ini, 09:15", unread: true, clientRequestId: 1},
         {id: "revision-sent", title: "Pengajuan Perlu Revisi", description: "Peminjaman Ruang Kelas menunggu perbaikan dari Client.", date: "Kemarin, 14:10", unread: false, clientRequestId: 2},
-        {id: "system-a", title: "Pengingat Review", description: "Pastikan catatan dan penilaian kesiapan terisi sebelum mengirim hasil review.", date: "15 Desember 2026", unread: false}
+        {id: "system-a", title: "Pengingat Review", description: "Pastikan keputusan dan penilaian kesiapan sesuai sebelum mengirim hasil review.", date: "15 Desember 2026", unread: false}
     ],
     requestId: item => item.clientRequestId ?? (item.id === "new-app" ? 1 : item.id === "revision-sent" ? 2 : null),
     actionText: "Lihat pengajuan →",
@@ -1259,26 +1337,59 @@ function updateReadinessLabel(checkbox) {
 }
 
 
-// Checkbox review awal
-document.querySelectorAll(".readiness-check")
-    .forEach(checkbox => {
+// Panduan catatan mengikuti keputusan, bukan tampil wajib setiap saat.
+function updateAssessmentGuidance(prefix) {
+    const decision = document.getElementById(prefix + "Decision");
+    const notes = document.getElementById(prefix + "Notes");
+    const label = document.querySelector('label[for="' + prefix + 'Notes"]');
+    const help = document.getElementById(prefix + "AssessmentHelp");
+    const needsRevision = decision.value === "Perlu Revisi";
+    const ready = decision.value === "Siap Dikerjakan";
 
+    label.textContent = needsRevision
+        ? "Catatan Perbaikan (wajib)"
+        : ready ? "Catatan Perbaikan (opsional)" : "Catatan Perbaikan";
+
+    notes.required = needsRevision && !decision.disabled;
+    notes.placeholder = needsRevision
+        ? "Tuliskan bagian yang perlu diperbaiki oleh Client."
+        : "Isi jika ada catatan tambahan.";
+
+    help.textContent = needsRevision
+        ? "Isi catatan perbaikan untuk Client sebelum mengirim penilaian."
+        : ready
+            ? "Pastikan semua aspek sesuai dan rekomendasi urgensi terisi."
+            : "Pilih keputusan analis sesuai hasil pemeriksaan.";
+
+    help.hidden = decision.disabled;
+}
+
+
+// Berlaku untuk review awal maupun perbandingan pengajuan revisi.
+for (const [prefix, selector] of [
+    ["review", ".readiness-check"],
+    ["comparison", ".comparison-readiness-check"]
+]) {
+    const decision = document.getElementById(prefix + "Decision");
+    const checks = [...document.querySelectorAll(selector)];
+
+    checks.forEach(checkbox => {
         checkbox.addEventListener("change", () => {
             updateReadinessLabel(checkbox);
-        });
 
+            // Saat semua aspek ditandai sesuai, pilih keputusan persetujuan.
+            // Analis tetap dapat mengganti keputusan secara manual.
+            if (!decision.disabled && checks.length === 3 &&
+                checks.every(check => check.checked)) {
+                decision.value = "Siap Dikerjakan";
+            }
+
+            updateAssessmentGuidance(prefix);
+        });
     });
 
-
-// Checkbox perbandingan
-document.querySelectorAll(".comparison-readiness-check")
-    .forEach(checkbox => {
-
-        checkbox.addEventListener("change", () => {
-            updateReadinessLabel(checkbox);
-        });
-
-    });
+    decision.addEventListener("change", () => updateAssessmentGuidance(prefix));
+}
 
 
 /* ==========================================================
@@ -1845,6 +1956,7 @@ function openComparison(applicationId, updateUrl = true) {
         });
     }
     loadAssessmentDraft("comparison");
+    updateAssessmentGuidance("comparison");
 
     showPage("comparison", updateUrl);
 

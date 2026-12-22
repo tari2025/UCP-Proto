@@ -24,6 +24,8 @@ function createMandalaProfileMenu({triggerId, onSettings}) {
         close();
         onSettings();
     });
+    // Menutup menu profil sebelum dialog bantuan asli dibuka.
+    document.getElementById("mandalaHelpBtn")?.addEventListener("click", close);
     logoutButton.addEventListener("click", close);
     document.addEventListener("click", event => {
         if (!menu.contains(event.target) && !trigger.contains(event.target)) close();
