@@ -1595,3 +1595,43 @@ button {
     align-self: start;
 }
 #applicationForm #appUsers { cursor: pointer; }
+
+
+/* Form Client: Unit Pengusul dan Deadline satu baris; Calon Pengguna dropdown konsisten. */
+@media (min-width: 681px) {
+    #applicationForm .application-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #applicationForm .application-form-grid .form-field:has(#unitName) {
+        grid-column: 1;
+    }
+    #applicationForm .application-form-grid .form-field:has(#appDeadline) {
+        grid-column: 2;
+    }
+}
+#applicationForm #appUsers {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 36px 10px 12px;
+    appearance: auto;
+    -webkit-appearance: menulist;
+    background-color: var(--white);
+    color: var(--text-dark);
+    cursor: pointer;
+}
+#applicationForm #appUsers option {
+    color: var(--text-dark);
+    background: var(--white);
+}
+#applicationForm #appDeadline {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+}
+@media (max-width: 680px) {
+    #applicationForm .application-form-grid .form-field:has(#unitName),
+    #applicationForm .application-form-grid .form-field:has(#appDeadline) {
+        grid-column: 1 / -1;
+    }
+}

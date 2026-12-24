@@ -644,14 +644,37 @@ const applicationForm =
 function renderUserOptions(value = "") {
     const select = document.getElementById("appUsers");
     if (!select) return;
+
+    const options = [
+        ["", "Pilih calon pengguna"],
+        ["Mahasiswa", "Mahasiswa"],
+        ["Dosen", "Dosen"],
+        ["Tenaga Kependidikan", "Tenaga Kependidikan"],
+        ["Mahasiswa dan Dosen", "Mahasiswa dan Dosen"],
+        ["Mahasiswa, Dosen, dan Tenaga Kependidikan", "Mahasiswa, Dosen, dan Tenaga Kependidikan"],
+        ["Alumni", "Alumni"],
+        ["Masyarakat Umum", "Masyarakat Umum"],
+        ["Pegawai", "Pegawai"]
+    ];
+
     const selected = String(value || "").trim();
-    const knownValues = [...select.options].map(option => option.value);
-    if (selected && !knownValues.includes(selected)) {
+    select.replaceChildren();
+
+    options.forEach(([optionValue, label]) => {
         const option = document.createElement("option");
-        option.value = selected;
-        option.textContent = selected;
+        option.value = optionValue;
+        option.textContent = label;
         select.appendChild(option);
+    });
+
+    // Pertahankan data pengguna dari pengajuan lama yang tidak ada di daftar standar.
+    if (selected && !options.some(([optionValue]) => optionValue === selected)) {
+        const legacyOption = document.createElement("option");
+        legacyOption.value = selected;
+        legacyOption.textContent = selected;
+        select.appendChild(legacyOption);
     }
+
     select.value = selected;
 }
 
@@ -1004,7 +1027,6 @@ function openRevisionForm(requestId, updateUrl = true) {
     document.getElementById("picName").value = request.pic || "";
     document.getElementById("picContact").value = request.contact || "";
     document.getElementById("appPurpose").value = request.purpose || "";
-    document.getElementById("appUsers").value = request.users || "";
 
     // Mendukung draf lama (DD-MM-YYYY), data baru (YYYY-MM-DD), atau tanggal kosong.
     const deadline = String(request.deadline || "");
