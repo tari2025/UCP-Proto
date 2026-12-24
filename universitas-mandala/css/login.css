@@ -352,3 +352,15 @@
     outline: 2px solid var(--accent-blue);
     outline-offset: 2px;
 }
+
+/* Ikon mata password tanpa label teks. */
+.password-wrap input { padding-right: 54px; }
+.show-password {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+}
+.show-password .eye-icon { display: block; width: 22px; height: 22px; }

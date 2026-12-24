@@ -948,7 +948,11 @@ function renderApplications() {
         const demoRank = newSampleOrder.indexOf(item.demoKey);
         return demoRank < 0 ? 3 : demoRank;
     };
-    filtered.sort((a, b) => rank(a) - rank(b));
+    filtered.sort((a, b) => {
+        const isDone = item => /selesai/i.test(String(item.status || ""));
+        const completedOrder = Number(isDone(a)) - Number(isDone(b));
+        return completedOrder || rank(a) - rank(b);
+    });
 
     document.querySelectorAll("[data-summary-filter]").forEach(card => {
         card.setAttribute("aria-pressed", String(card.dataset.summaryFilter === statusFilter));
@@ -977,8 +981,10 @@ function renderApplications() {
         row.innerHTML = `
             <td class="application-name">
                 ${escapeHTML(application.name)}
-                <span class="revision-history-badge revision-history-badge--${revisionBadge.type}"
-                      title="${escapeHTML(revisionBadge.title)}">${escapeHTML(revisionBadge.label)}</span>
+                ${revisionBadge.type !== "initial" ? `
+                    <span class="revision-history-badge revision-history-badge--${revisionBadge.type}"
+                          title="${escapeHTML(revisionBadge.title)}">${escapeHTML(revisionBadge.label)}</span>
+                ` : ""}
             </td>
 
             <td>

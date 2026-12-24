@@ -264,12 +264,18 @@
                             <small class="field-error" id="appNameError"></small>
                         </div>
 
-                        <div class="form-field full-width">
+                        <div class="form-field">
                             <div class="mandala-label-help"><label for="unitName">Unit pengusul *</label> <button type="button" class="mandala-info-btn" data-help-tip="Pilih unit atau bagian universitas yang mengajukan pengembangan aplikasi." aria-label="Bantuan: Unit pengusul" aria-expanded="false">i</button></div>
                             <select id="unitName" name="unitPengusul" aria-describedby="unitNameError">
                                 <option value="">Pilih unit pengusul</option>
                             </select>
                             <small class="field-error" id="unitNameError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="mandala-label-help"><label for="appDeadline">Deadline *</label> <button type="button" class="mandala-info-btn" data-help-tip="Masukkan tanggal target kebutuhan aplikasi; pengajuan tetap melalui pemeriksaan dan penjadwalan." aria-label="Bantuan: Deadline" aria-expanded="false">i</button></div>
+                            <input type="date" id="appDeadline">
+                            <small class="field-error" id="appDeadlineError"></small>
                         </div>
 
                         <div class="form-field">
@@ -295,16 +301,21 @@
 
                         <div class="form-field">
                             <div class="mandala-label-help"><label for="appUsers">Calon pengguna *</label> <button type="button" class="mandala-info-btn" data-help-tip="Tuliskan siapa yang akan menggunakan aplikasi, misalnya mahasiswa, dosen, atau staf akademik." aria-label="Bantuan: Calon pengguna" aria-expanded="false">i</button></div>
-                            <input type="text" id="appUsers"
-                                   placeholder="Pengguna yang akan memakai aplikasi">
+                            <select id="appUsers" name="calonPengguna">
+                                <option value="">Pilih calon pengguna</option>
+                                <option value="Mahasiswa">Mahasiswa</option>
+                                <option value="Dosen">Dosen</option>
+                                <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
+                                <option value="Mahasiswa dan Dosen">Mahasiswa dan Dosen</option>
+                                <option value="Mahasiswa, Dosen, dan Tenaga Kependidikan">Mahasiswa, Dosen, dan Tenaga Kependidikan</option>
+                                <option value="Alumni">Alumni</option>
+                                <option value="Masyarakat Umum">Masyarakat Umum</option>
+                                <option value="Pegawai">Pegawai</option>
+                            </select>
                             <small class="field-error" id="appUsersError"></small>
                         </div>
 
-                        <div class="form-field">
-                            <div class="mandala-label-help"><label for="appDeadline">Deadline *</label> <button type="button" class="mandala-info-btn" data-help-tip="Masukkan tanggal target kebutuhan aplikasi; pengajuan tetap melalui pemeriksaan dan penjadwalan." aria-label="Bantuan: Deadline" aria-expanded="false">i</button></div>
-                            <input type="date" id="appDeadline">
-                            <small class="field-error" id="appDeadlineError"></small>
-                        </div>
+
 
                         <div class="form-field full-width">
                             <div class="mandala-label-help"><label for="appDescription">Deskripsi aplikasi *</label> <button type="button" class="mandala-info-btn" data-help-tip="Jelaskan kebutuhan, fitur utama, dan gambaran alur proses bisnis secara singkat." aria-label="Bantuan: Deskripsi aplikasi" aria-expanded="false">i</button></div>

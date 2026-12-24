@@ -446,21 +446,21 @@ function renderRequests() {
 
     });
 
+    // Pengajuan yang selesai selalu berada di urutan paling bawah.
+    filtered.sort((a, b) => {
+        const isDone = item => /selesai/i.test(String(item.status || ""));
+        return Number(isDone(a)) - Number(isDone(b));
+    });
 
     filtered.forEach(request => {
 
         const row = document.createElement("tr");
-
-        const note = request.note
-            ? `<span class="request-note">${escapeHTML(request.note)}</span>`
-            : "";
 
         row.innerHTML = `
             <td>
                 <span class="request-name">
                     ${escapeHTML(request.name || "Draf tanpa judul")}
                 </span>
-                ${note}
             </td>
 
             <td>${escapeHTML(request.applicationDate)}</td>
@@ -640,6 +640,20 @@ requestTableBody.addEventListener("click", function(event) {
 const applicationForm =
     document.getElementById("applicationForm");
 
+
+function renderUserOptions(value = "") {
+    const select = document.getElementById("appUsers");
+    if (!select) return;
+    const selected = String(value || "").trim();
+    const knownValues = [...select.options].map(option => option.value);
+    if (selected && !knownValues.includes(selected)) {
+        const option = document.createElement("option");
+        option.value = selected;
+        option.textContent = selected;
+        select.appendChild(option);
+    }
+    select.value = selected;
+}
 
 function renderUnitOptions(value = "") {
     const selected = Array.isArray(value) ? value.join(", ") : String(value || "").trim();
@@ -923,6 +937,7 @@ function resetApplicationForm() {
     clearFormErrors();
 
     renderUnitOptions();
+    renderUserOptions("");
     for (const key of mandalaAttachments.keys) renderClientAttachments(key);
 
     document.querySelector(
@@ -985,6 +1000,7 @@ function openRevisionForm(requestId, updateUrl = true) {
 
     document.getElementById("appName").value = request.name || "";
     renderUnitOptions(request.unit);
+    renderUserOptions(request.users || "");
     document.getElementById("picName").value = request.pic || "";
     document.getElementById("picContact").value = request.contact || "";
     document.getElementById("appPurpose").value = request.purpose || "";

@@ -1567,3 +1567,31 @@ button {
     outline: 2px solid var(--accent-blue);
     outline-offset: 2px;
 }
+
+/* Susunan kolom formulir sesuai tema asli. */
+#applicationForm .application-form-grid > .form-field:has(#unitName),
+#applicationForm .application-form-grid > .form-field:has(#appDeadline) {
+    grid-column: span 1;
+}
+#applicationForm #appUsers { width: 100%; }
+.request-name { display: block; }
+.request-note.revision-version {
+    display: inline-block;
+    margin: 5px 6px 0 0;
+    padding: 3px 8px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+@media (max-width: 680px) {
+    #applicationForm .application-form-grid > .form-field:has(#unitName),
+    #applicationForm .application-form-grid > .form-field:has(#appDeadline) {
+        grid-column: 1 / -1;
+    }
+}
+
+#applicationForm .application-form-grid > .form-field:has(#unitName),
+#applicationForm .application-form-grid > .form-field:has(#appDeadline) {
+    align-self: start;
+}
+#applicationForm #appUsers { cursor: pointer; }

@@ -107,15 +107,20 @@
                 <p>Atur urgensi dan urutan prioritas, lalu pilih programmer untuk mengerjakan aplikasi.</p>
             </div>
 
-            <div class="search-area">
-                <div class="search-box">
-                    <svg viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="7"/>
-                        <path d="m16 16 5 5"/>
-                    </svg>
+            <div class="leader-filter-toolbar">
+                <div class="leader-filter-field">
+                    <label for="queueSearch">Cari pengajuan</label>
                     <input type="search" id="queueSearch"
-                           placeholder="search">
+                           placeholder="Cari nama aplikasi...">
+                </div>
+                <div class="leader-filter-field">
+                    <label for="queueUrgencyFilter">Filter Urgensi</label>
+                    <select id="queueUrgencyFilter">
+                        <option value="all">Semua urgensi</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
                 </div>
             </div>
 
@@ -136,101 +141,172 @@
                     </thead>
 
                     <tbody id="queueTableBody">
-
-                        <tr data-app="absen">
-                            <td class="row-number">1</td>
-                            <td class="app-name">absen</td>
-                            <td>FISIPOL/<br>absensi kelas ilmu<br>pemerintahan</td>
-                            <td>2026-11-20</td>
-                            <td>2025-11-20<br>14:00</td>
-                            <td>medium</td>
-                            <td>
-                                <select class="urgency-select"
-                                        aria-label="Urgensi Absen">
-                                    <option value="high" selected>high</option>
-                                    <option value="medium">medium</option>
-                                    <option value="low">low</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="order-select"
-                                        aria-label="Urutan Absen">
-                                    <option value="1" selected>1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                </select>
-                            </td>
-                            <td>
-                                <button class="outline-button assign-btn"
-                                        data-app="absen">
-                                    Assign
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr data-app="siakad">
-                            <td class="row-number">2</td>
-                            <td class="app-name">Siakad</td>
-                            <td>sistem<br>informasi<br>akademik</td>
-                            <td>2026-11-20</td>
-                            <td>2025-11-20<br>14:00</td>
-                            <td>medium</td>
-                            <td>
-                                <select class="urgency-select"
-                                        aria-label="Urgensi Siakad">
-                                    <option value="high">high</option>
-                                    <option value="medium" selected>medium</option>
-                                    <option value="low">low</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="order-select"
-                                        aria-label="Urutan Siakad">
-                                    <option value="1">1</option>
-                                    <option value="2" selected>2</option>
-                                    <option value="3">3</option>
-                                </select>
-                            </td>
-                            <td>
-                                <button class="outline-button assign-btn"
-                                        data-app="Siakad">
-                                    Assign
-                                </button>
-                            </td>
-                        </tr>
-
-                        <tr data-app="e-book">
-                            <td class="row-number">3</td>
-                            <td class="app-name">E-book</td>
-                            <td>perpustakaan/<br>peminjaman<br>buku</td>
-                            <td>2026-11-20</td>
-                            <td>2025-11-20<br>14:00</td>
-                            <td>medium</td>
-                            <td>
-                                <select class="urgency-select"
-                                        aria-label="Urgensi E-book">
-                                    <option value="high">high</option>
-                                    <option value="medium">medium</option>
-                                    <option value="low" selected>low</option>
-                                </select>
-                            </td>
-                            <td>
-                                <select class="order-select"
-                                        aria-label="Urutan E-book">
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3" selected>3</option>
-                                </select>
-                            </td>
-                            <td>
-                                <button class="outline-button assign-btn"
-                                        data-app="E-book">
-                                    Assign
-                                </button>
-                            </td>
-                        </tr>
-
-                    </tbody>
+<tr data-app="app-1">
+<td class="row-number">1</td>
+<td class="app-name">Aplikasi Absensi FISIPOL</td>
+<td>FISIPOL / Absensi kelas Ilmu Pemerintahan</td>
+<td>15-01-2027</td>
+<td>18-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi Aplikasi Absensi FISIPOL"><option value="high" selected>high</option><option value="medium">medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Aplikasi Absensi FISIPOL"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Aplikasi Absensi FISIPOL">Assign</button></td>
+</tr>
+<tr data-app="app-2">
+<td class="row-number">2</td>
+<td class="app-name">Sistem Informasi Akademik</td>
+<td>Biro Akademik / Layanan akademik mahasiswa</td>
+<td>10-02-2027</td>
+<td>17-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi Sistem Informasi Akademik"><option value="high">high</option><option value="medium" selected>medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Sistem Informasi Akademik"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Sistem Informasi Akademik">Assign</button></td>
+</tr>
+<tr data-app="app-3">
+<td class="row-number">3</td>
+<td class="app-name">E-Book Perpustakaan</td>
+<td>UPT Perpustakaan / Peminjaman buku digital</td>
+<td>20-02-2027</td>
+<td>16-12-2026</td>
+<td>low</td>
+<td><select class="urgency-select" aria-label="Urgensi E-Book Perpustakaan"><option value="high">high</option><option value="medium">medium</option><option value="low" selected>low</option></select></td>
+<td><select class="order-select" aria-label="Urutan E-Book Perpustakaan"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="E-Book Perpustakaan">Assign</button></td>
+</tr>
+<tr data-app="app-4">
+<td class="row-number">4</td>
+<td class="app-name">Portal Alumni</td>
+<td>Humas / Tracer study dan jejaring alumni</td>
+<td>28-02-2027</td>
+<td>16-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi Portal Alumni"><option value="high">high</option><option value="medium" selected>medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Portal Alumni"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Portal Alumni">Assign</button></td>
+</tr>
+<tr data-app="app-5">
+<td class="row-number">5</td>
+<td class="app-name">Peminjaman Ruang Kelas</td>
+<td>Akademik / Reservasi ruang perkuliahan</td>
+<td>30-01-2027</td>
+<td>15-12-2026</td>
+<td>high</td>
+<td><select class="urgency-select" aria-label="Urgensi Peminjaman Ruang Kelas"><option value="high" selected>high</option><option value="medium">medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Peminjaman Ruang Kelas"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Peminjaman Ruang Kelas">Assign</button></td>
+</tr>
+<tr data-app="app-6">
+<td class="row-number">6</td>
+<td class="app-name">E-Surat Rektorat</td>
+<td>Rektorat / Pengelolaan surat elektronik</td>
+<td>10-03-2027</td>
+<td>14-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi E-Surat Rektorat"><option value="high">high</option><option value="medium" selected>medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan E-Surat Rektorat"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="E-Surat Rektorat">Assign</button></td>
+</tr>
+<tr data-app="app-7">
+<td class="row-number">7</td>
+<td class="app-name">Aplikasi KKN Online</td>
+<td>LPPM / Pendaftaran dan monitoring KKN</td>
+<td>15-03-2027</td>
+<td>13-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi Aplikasi KKN Online"><option value="high">high</option><option value="medium" selected>medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Aplikasi KKN Online"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Aplikasi KKN Online">Assign</button></td>
+</tr>
+<tr data-app="app-8">
+<td class="row-number">8</td>
+<td class="app-name">Sistem Beasiswa Mandala</td>
+<td>Kemahasiswaan / Seleksi dan informasi beasiswa</td>
+<td>20-03-2027</td>
+<td>12-12-2026</td>
+<td>high</td>
+<td><select class="urgency-select" aria-label="Urgensi Sistem Beasiswa Mandala"><option value="high" selected>high</option><option value="medium">medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Sistem Beasiswa Mandala"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8" selected>8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Sistem Beasiswa Mandala">Assign</button></td>
+</tr>
+<tr data-app="app-9">
+<td class="row-number">9</td>
+<td class="app-name">Sistem Pengajuan Penelitian</td>
+<td>LPPM / Pengajuan proposal penelitian</td>
+<td>15-02-2027</td>
+<td>11-12-2026</td>
+<td>high</td>
+<td><select class="urgency-select" aria-label="Urgensi Sistem Pengajuan Penelitian"><option value="high" selected>high</option><option value="medium">medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Sistem Pengajuan Penelitian"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9" selected>9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Sistem Pengajuan Penelitian">Assign</button></td>
+</tr>
+<tr data-app="app-10">
+<td class="row-number">10</td>
+<td class="app-name">Portal Layanan Praktikum</td>
+<td>Fakultas Teknik / Jadwal dan pendaftaran praktikum</td>
+<td>25-03-2027</td>
+<td>10-12-2026</td>
+<td>low</td>
+<td><select class="urgency-select" aria-label="Urgensi Portal Layanan Praktikum"><option value="high">high</option><option value="medium">medium</option><option value="low" selected>low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Portal Layanan Praktikum"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10" selected>10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Portal Layanan Praktikum">Assign</button></td>
+</tr>
+<tr data-app="app-11">
+<td class="row-number">11</td>
+<td class="app-name">Inventaris Laboratorium</td>
+<td>Fakultas Teknik / Pencatatan aset laboratorium</td>
+<td>01-04-2027</td>
+<td>09-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi Inventaris Laboratorium"><option value="high">high</option><option value="medium" selected>medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Inventaris Laboratorium"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11" selected>11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Inventaris Laboratorium">Assign</button></td>
+</tr>
+<tr data-app="app-12">
+<td class="row-number">12</td>
+<td class="app-name">Layanan Konseling Mahasiswa</td>
+<td>Kemahasiswaan / Pendaftaran layanan konseling</td>
+<td>05-03-2027</td>
+<td>08-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi Layanan Konseling Mahasiswa"><option value="high">high</option><option value="medium" selected>medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Layanan Konseling Mahasiswa"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Layanan Konseling Mahasiswa">Assign</button></td>
+</tr>
+<tr data-app="app-13">
+<td class="row-number">13</td>
+<td class="app-name">Presensi Dosen</td>
+<td>SDM / Rekap kehadiran dosen</td>
+<td>25-02-2027</td>
+<td>07-12-2026</td>
+<td>high</td>
+<td><select class="urgency-select" aria-label="Urgensi Presensi Dosen"><option value="high" selected>high</option><option value="medium">medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Presensi Dosen"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13" selected>13</option><option value="14">14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Presensi Dosen">Assign</button></td>
+</tr>
+<tr data-app="app-14">
+<td class="row-number">14</td>
+<td class="app-name">Helpdesk Layanan TIK</td>
+<td>UPT TIK / Pelaporan kendala teknologi informasi</td>
+<td>10-04-2027</td>
+<td>06-12-2026</td>
+<td>low</td>
+<td><select class="urgency-select" aria-label="Urgensi Helpdesk Layanan TIK"><option value="high">high</option><option value="medium">medium</option><option value="low" selected>low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Helpdesk Layanan TIK"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14" selected>14</option><option value="15">15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Helpdesk Layanan TIK">Assign</button></td>
+</tr>
+<tr data-app="app-15">
+<td class="row-number">15</td>
+<td class="app-name">Portal Informasi Magang</td>
+<td>Kemahasiswaan / Informasi dan pendaftaran magang</td>
+<td>30-03-2027</td>
+<td>05-12-2026</td>
+<td>medium</td>
+<td><select class="urgency-select" aria-label="Urgensi Portal Informasi Magang"><option value="high">high</option><option value="medium" selected>medium</option><option value="low">low</option></select></td>
+<td><select class="order-select" aria-label="Urutan Portal Informasi Magang"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15" selected>15</option></select></td>
+<td><button class="outline-button assign-btn" data-app="Portal Informasi Magang">Assign</button></td>
+</tr>
+</tbody>
                 </table>
 
                 
@@ -281,8 +357,8 @@
                             <td>1</td>
                             <td>Dita</td>
                             <td>Inventaris Lab<br>Absen fisipol</td>
-                            <td>40</td>
-                            <td>2026-11-20<br>2026-11-20</td>
+                            <td>40%</td>
+                            <td>20-11-2026<br>20-11-2026</td>
                             <td>50%</td>
                             <td>Sedang</td>
                         </tr>
@@ -291,8 +367,8 @@
                             <td>2</td>
                             <td>Budi</td>
                             <td>Inventaris Lab<br>Absen fisipol</td>
-                            <td>30</td>
-                            <td>2026-11-20<br>2026-11-20</td>
+                            <td>30%</td>
+                            <td>20-11-2026<br>20-11-2026</td>
                             <td>40%</td>
                             <td>Ringan</td>
                         </tr>
@@ -301,8 +377,8 @@
                             <td>3</td>
                             <td>Amel</td>
                             <td>Siakad</td>
-                            <td>80</td>
-                            <td>2026-11-20</td>
+                            <td>80%</td>
+                            <td>20-11-2026</td>
                             <td>90%</td>
                             <td>Berat</td>
                         </tr>
@@ -357,7 +433,7 @@
 
                         <div class="monitoring-priority">
                             <span>Medium</span>
-                            <span>Deadline 2025-8-8</span>
+                            <span>Deadline 08-08-2025</span>
                         </div>
 
                         <div class="monitoring-deadline">
@@ -375,9 +451,9 @@
                             <span>Progres</span>
                             <span>Oleh</span>
 
-                            <span>2026-7-7</span>
+                            <span>07-07-2026</span>
                             <span>Desain Database</span>
-                            <span>30</span>
+                            <span>30%</span>
                             <span>Budi</span>
                         </div>
                     </div>
@@ -385,8 +461,8 @@
                     <div class="assignment-history">
                         <strong>Riwayat Penugasan</strong>
                         <p>
-                            Budi (coordinator)2025-4-4 - sekarang ,
-                            Sari 2025-4-4 - 2026-1-1
+                            Budi (coordinator)04-04-2025 - sekarang ,
+                            Sari 04-04-2025 - 01-01-2026
                         </p>
                     </div>
 
@@ -411,13 +487,13 @@
                         </div>
 
                         <div class="monitoring-status">
-                            <span>Selesai</span>
+                            <span>Selesai oleh Programmer</span>
                             <span>Tim : Budi</span>
                         </div>
 
                         <div class="monitoring-priority">
                             <span>High</span>
-                            <span>Deadline 2025-8-8</span>
+                            <span>Deadline 08-08-2025</span>
                         </div>
 
                     </div>
@@ -431,14 +507,14 @@
                             <span>Progres</span>
                             <span>Oleh</span>
 
-                            <span>2026-7-8</span>
+                            <span>08-07-2026</span>
                             <span>Finishing</span>
-                            <span>70</span>
+                            <span>70%</span>
                             <span>Budi</span>
 
-                            <span>2026-7-7</span>
+                            <span>07-07-2026</span>
                             <span>Desain Database</span>
-                            <span>30</span>
+                            <span>30%</span>
                             <span>Budi</span>
                         </div>
                     </div>
@@ -446,8 +522,8 @@
                     <div class="assignment-history">
                         <strong>Riwayat Penugasan</strong>
                         <p>
-                            Budi (coordinator)2025-4-4 - sekarang ,
-                            Sari 2025-4-4 - 2026-1-1
+                            Budi (coordinator)04-04-2025 - sekarang ,
+                            Sari 04-04-2025 - 01-01-2026
                         </p>
                     </div>
 

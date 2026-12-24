@@ -58,7 +58,7 @@ seedDemoData();
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
-const roleInput = document.getElementById("role");
+
 const rememberInput = document.getElementById("rememberMe");
 const emailError = document.getElementById("emailError");
 const passwordError = document.getElementById("passwordError");
@@ -79,8 +79,12 @@ function isValidEmail(email) {
 document.getElementById("togglePassword").addEventListener("click", function () {
     const showing = passwordInput.type === "text";
     passwordInput.type = showing ? "password" : "text";
-    this.textContent = showing ? "Lihat" : "Sembunyikan";
+    this.innerHTML = showing
+        ? '<svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg>'
+        : '<svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3 3 18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.4 0 2.7-.3 3.8-.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     this.setAttribute("aria-label", showing ? "Tampilkan password" : "Sembunyikan password");
+    this.setAttribute("title", showing ? "Tampilkan password" : "Sembunyikan password");
+    this.setAttribute("aria-pressed", String(!showing));
 });
 
 // Pilih akun demo untuk mengisi form tanpa langsung masuk.
@@ -90,7 +94,6 @@ document.querySelectorAll("[data-demo]").forEach(button => {
         if (!account) return;
         emailInput.value = account.email;
         passwordInput.value = account.password;
-        roleInput.value = account.role;
         clearErrors();
         document.getElementById("loginButton").focus();
     });
@@ -102,7 +105,7 @@ loginForm.addEventListener("submit", function (event) {
 
     const email = emailInput.value.trim().toLowerCase();
     const password = passwordInput.value;
-    const selectedRole = roleInput.value;
+
     let valid = true;
 
     if (!email) {
@@ -124,12 +127,11 @@ loginForm.addEventListener("submit", function (event) {
 
     const account = demoAccounts.find(user =>
         user.email === email &&
-        user.password === password &&
-        user.role === selectedRole
+        user.password === password
     );
 
     if (!account) {
-        generalError.textContent = "Email, password, atau jenis akun tidak sesuai. Periksa kembali data login.";
+        generalError.textContent = "Email atau password tidak sesuai. Periksa kembali data login.";
         return;
     }
 

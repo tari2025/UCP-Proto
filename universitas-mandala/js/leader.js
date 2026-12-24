@@ -93,8 +93,11 @@ function normalizeName(name) {
 
 function getTodayDate() {
     const today = new Date();
-
-    return `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+    return [
+        String(today.getDate()).padStart(2, "0"),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        today.getFullYear()
+    ].join("-");
 }
 
 function escapeHTML(value) {
@@ -324,27 +327,32 @@ function filterQueue() {
 
     const keyword = document.getElementById("queueSearch")
         .value.toLowerCase().trim();
+    const urgencyFilter = document.getElementById("queueUrgencyFilter")?.value || "all";
 
     const rows = [...queueBody.querySelectorAll("tr")];
-
     let visible = 0;
 
     rows.forEach(row => {
-
-        const match = row.textContent.toLowerCase().includes(keyword);
-
+        const matchText = row.textContent.toLowerCase().includes(keyword);
+        const rowUrgency = row.querySelector(".urgency-select")?.value || "";
+        const matchUrgency = urgencyFilter === "all" || rowUrgency === urgencyFilter;
+        const match = matchText && matchUrgency;
         row.style.display = match ? "" : "none";
-
         if (match) visible++;
-
     });
 
     queueEmpty.style.display = visible === 0 ? "block" : "none";
-
 }
 
 document.getElementById("queueSearch")
     .addEventListener("input", filterQueue);
+
+document.getElementById("queueUrgencyFilter")
+    .addEventListener("change", filterQueue);
+
+queueBody.addEventListener("change", event => {
+    if (event.target.matches(".urgency-select")) filterQueue();
+});
 
 
 // Mengatur ulang nomor dan pilihan urutan
@@ -690,6 +698,21 @@ function renderMonitoringTeam(application, card, assignment) {
 }
 
 
+function formatLeaderDate(value) {
+    if (!value) return value;
+    const text = String(value).trim();
+    const iso = text.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/);
+    if (iso) {
+        return `${iso[3].padStart(2, "0")}-${iso[2].padStart(2, "0")}-${iso[1]}`;
+    }
+    const dmy = text.match(/^(\\d{1,2})-(\\d{1,2})-(\\d{4})$/);
+    if (dmy) {
+        return `${dmy[1].padStart(2, "0")}-${dmy[2].padStart(2, "0")}-${dmy[3]}`;
+    }
+    return text;
+}
+
+
 // Menampilkan riwayat tanpa menghapus programmer sebelumnya
 function renderAssignmentHistory(application, card) {
 
@@ -705,7 +728,7 @@ function renderAssignmentHistory(application, card) {
             record.endDate ||
             "sekarang";
 
-        return `${record.name}${coordinator} ${record.startDate} - ${endDate}`;
+        return `${record.name}${coordinator} ${formatLeaderDate(record.startDate)} - ${formatLeaderDate(endDate)}`;
 
     });
 
@@ -719,6 +742,21 @@ function renderAssignmentHistory(application, card) {
 
 }
 
+
+// Urutkan kartu aktif lebih dahulu; kartu yang selesai selalu berada paling bawah.
+function sortMonitoringCards() {
+    const list = document.getElementById("monitoringList");
+    if (!list) return;
+    const cards = [...list.querySelectorAll(".monitoring-item")];
+    cards.sort((a, b) => {
+        const statusA = (a.querySelector(".monitoring-status span:first-child")?.textContent || "").toLowerCase();
+        const statusB = (b.querySelector(".monitoring-status span:first-child")?.textContent || "").toLowerCase();
+        const doneA = statusA.includes("selesai oleh programmer") || statusA === "selesai";
+        const doneB = statusB.includes("selesai oleh programmer") || statusB === "selesai";
+        return Number(doneA) - Number(doneB);
+    });
+    cards.forEach(card => list.appendChild(card));
+}
 
 // Membuat atau memperbarui kartu Monitoring
 function moveAssignedAppToMonitoring(application, queueRow, assignment) {
@@ -803,7 +841,7 @@ function moveAssignedAppToMonitoring(application, queueRow, assignment) {
     if (queueRow) {
 
         const urgency = queueRow.querySelector(".urgency-select").value;
-        const deadline = queueRow.cells[3].textContent.trim();
+        const deadline = formatLeaderDate(queueRow.cells[3].textContent.trim());
 
         card.querySelector(".monitoring-priority span:first-child")
             .textContent = urgency;
@@ -824,6 +862,7 @@ function moveAssignedAppToMonitoring(application, queueRow, assignment) {
     renderAssignmentHistory(application, card);
 
     monitoringEmpty.style.display = "none";
+    sortMonitoringCards();
 
     return card;
 
@@ -942,6 +981,7 @@ function initializeMonitoringAssignments() {
 
     });
 
+    sortMonitoringCards();
 }
 
 

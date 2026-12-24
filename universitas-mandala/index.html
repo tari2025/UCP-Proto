@@ -73,21 +73,16 @@
                                 placeholder="Masukkan password"
                                 autocomplete="current-password">
                             <button type="button" class="show-password" id="togglePassword"
-                                    aria-label="Tampilkan password">Lihat</button>
+                                    aria-label="Tampilkan password" aria-pressed="false" title="Tampilkan password">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </button>
                         </div>
                         <small class="error-message" id="passwordError"></small>
                     </div>
-
-                    <div class="form-group role-group">
-                        <label for="role">Masuk sebagai</label>
-                        <select id="role">
-                            <option value="client">Client</option>
-                            <option value="analisis">Tim Analisis</option>
-                            <option value="leader">Leader</option>
-                        </select>
-                    </div>
-
-                    <div class="login-options">
+<div class="login-options">
                         <label class="remember-label">
                             <input type="checkbox" id="rememberMe">
                             <span>Ingat saya</span>

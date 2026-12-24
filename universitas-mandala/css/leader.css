@@ -1244,3 +1244,66 @@ button {
     outline: 2px solid var(--accent-blue);
     outline-offset: 2px;
 }
+
+/* Tata letak Leader dirapikan tanpa mengganti palet warna bawaan. */
+.mandala-page-intro { margin: 16px 0 18px; }
+.mandala-page-intro h2 { margin-bottom: 6px; }
+.mandala-page-intro p { line-height: 1.5; }
+#queuePage .search-area,
+#workloadPage .search-area,
+#monitoringPage .search-area { margin: 12px 0 14px; }
+#queuePage .table-container,
+#workloadPage .table-container { overflow-x: auto; }
+.queue-table { min-width: 1120px; }
+.queue-table td { vertical-align: middle; }
+.queue-table .app-name { line-height: 1.4; }
+.monitoring-item { padding: 17px 16px 20px; }
+.monitoring-top { align-items: center; }
+#monitoringList { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 850px) {
+    .main-content { padding: 14px 16px 24px; }
+    .monitoring-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .monitoring-top { grid-template-columns: 1fr; }
+    .queue-table { min-width: 1050px; }
+}
+
+/* Filter antrean memakai ukuran dan bentuk field yang sama dengan Client. */
+.leader-filter-toolbar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.3fr) minmax(180px, .9fr);
+    gap: 18px;
+    align-items: end;
+    margin: 0 0 25px;
+}
+.leader-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.leader-filter-field label {
+    color: var(--ocean);
+    font-size: 15px;
+    font-weight: 700;
+}
+.leader-filter-field input,
+.leader-filter-field select {
+    width: 100%;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 13px;
+    background: var(--white);
+    color: var(--text-dark);
+    outline: none;
+    font-size: 15px;
+}
+.leader-filter-field input:focus,
+.leader-filter-field select:focus {
+    border: 2px solid var(--aqua-green);
+}
+.leader-filter-field input::placeholder { color: #8B9AA8; }
+@media (max-width: 650px) {
+    .leader-filter-toolbar { grid-template-columns: 1fr; gap: 12px; }
+}
